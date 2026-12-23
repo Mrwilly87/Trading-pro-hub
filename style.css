@@ -145,3 +145,12 @@ img,svg{display:block;max-width:100%}a{color:var(--primary);text-decoration:none
 .trust-badge span{display:block;font-size:.68rem;color:var(--text-muted);line-height:1.2}
 @keyframes trust-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.trust-track{animation:none}}
+
+/* Cookie consent */
+.cookie-banner{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:120;display:none}
+.cookie-banner.show{display:block}
+.cookie-inner{max-width:980px;margin:0 auto;background:rgba(18,25,34,.98);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cookie-inner p{margin:0;color:var(--text-muted);font-size:.8rem;line-height:1.55;flex:1;min-width:220px}
+.cookie-inner a{color:var(--primary);font-weight:600}
+.cookie-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+@media(max-width:699px){.cookie-banner{left:.75rem;right:.75rem;bottom:.75rem}.cookie-inner{padding:.85rem}.cookie-actions{width:100%}.cookie-actions .btn{flex:1}}

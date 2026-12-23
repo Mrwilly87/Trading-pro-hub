@@ -91,4 +91,35 @@
     setHrefAll('[data-support-email]', 'mailto:' + cfg.supportEmail);
     setTextAll('[data-support-email]', cfg.supportEmail);
   }
+
+  // Cookie consent banner
+  (function () {
+    var key = 'protrade_cookie_consent';
+    try {
+      if (localStorage.getItem(key) === 'accepted') return;
+    } catch (e) { /* ignore storage errors */ }
+
+    var banner = document.createElement('div');
+    banner.className = 'cookie-banner show';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Cookie consent');
+    banner.innerHTML =
+      '<div class="cookie-inner">' +
+        '<p>We use cookies and local storage to improve your experience and keep the site working properly. By continuing, you accept our use of cookies. <a href="privacy.html">Learn more</a></p>' +
+        '<div class="cookie-actions">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="accept-cookies-btn">Accept cookies</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(banner);
+
+    var btn = document.getElementById('accept-cookies-btn');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        try { localStorage.setItem(key, 'accepted'); } catch (e) { /* ignore */ }
+        banner.classList.remove('show');
+        banner.remove();
+      });
+    }
+  })();
 })();
