@@ -92,34 +92,42 @@
     setTextAll('[data-support-email]', cfg.supportEmail);
   }
 
-  // Cookie consent banner
+  // Cookie consent banner (Accept All / Essential Only)
   (function () {
     var key = 'protrade_cookie_consent';
     try {
-      if (localStorage.getItem(key) === 'accepted') return;
+      var saved = localStorage.getItem(key);
+      if (saved === 'all' || saved === 'essential') return;
     } catch (e) { /* ignore storage errors */ }
 
     var banner = document.createElement('div');
     banner.className = 'cookie-banner show';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Cookie consent');
+    banner.setAttribute('aria-live', 'polite');
     banner.innerHTML =
       '<div class="cookie-inner">' +
-        '<p>We use cookies and local storage to improve your experience and keep the site working properly. By continuing, you accept our use of cookies. <a href="privacy.html">Learn more</a></p>' +
+        '<div class="cookie-copy">' +
+          '<p class="cookie-title">Cookie preferences</p>' +
+          '<p>We use essential cookies to keep the site working, and optional cookies/local storage to improve your experience. Choose your preference. <a href="privacy.html">Privacy Policy</a></p>' +
+        '</div>' +
         '<div class="cookie-actions">' +
-          '<button type="button" class="btn btn-primary btn-sm" id="accept-cookies-btn">Accept cookies</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="cookie-accept-all">Accept All</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" id="cookie-essential-only">Essential Only</button>' +
         '</div>' +
       '</div>';
 
     document.body.appendChild(banner);
 
-    var btn = document.getElementById('accept-cookies-btn');
-    if (btn) {
-      btn.addEventListener('click', function () {
-        try { localStorage.setItem(key, 'accepted'); } catch (e) { /* ignore */ }
-        banner.classList.remove('show');
-        banner.remove();
-      });
+    function saveChoice(value) {
+      try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+      banner.classList.remove('show');
+      banner.remove();
     }
+
+    var acceptAll = document.getElementById('cookie-accept-all');
+    var essentialOnly = document.getElementById('cookie-essential-only');
+    if (acceptAll) acceptAll.addEventListener('click', function () { saveChoice('all'); });
+    if (essentialOnly) essentialOnly.addEventListener('click', function () { saveChoice('essential'); });
   })();
 })();
