@@ -1,0 +1,9 @@
+﻿# Block direct web access to private bot files.
+# All downloads must go through backend/bots/download_bot.php
+Options -Indexes
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

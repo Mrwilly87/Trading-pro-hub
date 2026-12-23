@@ -26,7 +26,7 @@
             <a href="terms.html" data-nav="terms.html">Terms</a>
           </div>
           <div class="nav-actions">
-            <span class="text-muted" style="font-size:0.85rem;" id="user-email">member@protrade.co.ke</span>
+            <span class="text-muted" style="font-size:0.85rem;" id="user-email"></span>
             <a class="btn btn-ghost btn-sm" id="logout-btn" href="logout.php">Log out</a>
           </div>
         </nav>
@@ -62,12 +62,13 @@
           <div style="min-width:220px;">
             <label for="renew-plan" class="sr-only">Select plan</label>
             <select id="renew-plan" style="width:100%; padding:0.75rem 0.85rem; background:#0d131a; border:1px solid #2a3a4d; border-radius:10px; color:var(--text); font-size:0.9rem;">
-              <option value="basic">Basic Signals — KES 1,300/month</option>
-              <option value="pro">Pro Signals + DBots — KES 2,500/month</option>
+              <option value="signals_only">Signals Only — KES 1,300/month</option>
+              <option value="forex_bot">Forex Bot — KES 2,500/month</option>
+              <option value="pro_bundle">Pro Bundle — KES 3,500/month</option>
             </select>
           </div>
           <button class="btn btn-primary" id="renew-btn" type="button">
-            <span id="renew-btn-label">Renew Now</span>
+            <span id="renew-btn-label">Subscribe Now</span>
           </button>
         </div>
       </section>
@@ -115,20 +116,20 @@
 
         <!-- Right column -->
         <div style="display:flex; flex-direction:column; gap:1.25rem;">
-          <!-- DBot Vault -->
-          <section class="dash-card" aria-label="DBot XML vault">
+          <!-- Bot Vault -->
+          <section class="dash-card" aria-label="Forex bot vault">
             <div class="dash-card-header">
               <div>
-                <h2>DBot .xml Vault</h2>
-                <p>Secure downloads for Pro members.</p>
+                <h2>Forex Bot Vault</h2>
+                <p>Secure downloads for bot subscribers.</p>
               </div>
             </div>
 
             <div id="bots-locked" class="locked-overlay">
               <div class="lock-icon">🔒</div>
-              <h3>DBot vault is locked</h3>
-              <p>Pro members can download automated Deriv DBot XML files from a secure private vault.</p>
-              <a class="btn btn-primary btn-sm" href="#status-banner" onclick="document.getElementById('renew-btn').focus(); return false;">Get Pro access</a>
+              <h3>Bot vault is locked</h3>
+              <p>Subscribers can download MT4/MT5 Expert Advisors and preset files from a secure private vault.</p>
+              <a class="btn btn-primary btn-sm" href="#status-banner" onclick="document.getElementById('renew-btn').focus(); return false;">Unlock access</a>
             </div>
 
             <div id="bots-content" style="display:none;">
