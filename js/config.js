@@ -59,6 +59,20 @@ window.PROTRADE_CONFIG = {
         "Priority support",
         "New bot/signal updates included"
       ]
+    },
+    mentorship: {
+      id: "mentorship",
+      name: "Mentorship Program",
+      priceKes: 5000,
+      priceUsd: 40,
+      interval: "monthly",
+      features: [
+        "Guided trading mentorship",
+        "Live Q&A and strategy sessions",
+        "Private Telegram mentorship channel access after payment",
+        "Deriv & Forex learning support",
+        "Community support"
+      ]
     }
   }
 };
