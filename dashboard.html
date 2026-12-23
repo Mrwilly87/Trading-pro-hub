@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProTrade member dashboard. Access VIP signals, DBot downloads, and subscription management.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Dashboard | ProTrade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html" aria-label="ProTrade home">
+          <span class="brand-mark">P</span>
+          <span>Pro<span class="accent">Trade</span></span>
+        </a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-menu" id="main-nav" aria-label="Primary navigation">
+          <div class="nav-links">
+            <a href="index.html" data-nav="index.html">Home</a>
+            <a href="dashboard.html" data-nav="dashboard.html" class="active">Dashboard</a>
+            <a href="terms.html" data-nav="terms.html">Terms</a>
+          </div>
+          <div class="nav-actions">
+            <span class="text-muted" style="font-size:0.85rem;" id="user-email">member@protrade.co.ke</span>
+            <a class="btn btn-ghost btn-sm" id="logout-btn" href="logout.php">Log out</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <div class="container">
+      <div class="dash-header">
+        <div>
+          <p class="section-kicker">Member dashboard</p>
+          <h1>Welcome, <span id="welcome-name">Trader</span></h1>
+          <p>Manage your subscription, view live VIP signals, and download your DBot files.</p>
+        </div>
+        <div>
+          <button class="btn btn-outline btn-sm" id="refresh-dashboard-btn" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <div id="dash-message" class="form-message" role="alert" aria-live="polite"></div>
+
+      <!-- Subscription Status Banner -->
+      <section class="status-banner free" id="status-banner" aria-label="Subscription status">
+        <div class="status-left">
+          <div class="status-icon" id="status-icon">!</div>
+          <div>
+            <h2 id="status-plan">No active subscription</h2>
+            <p id="status-detail">Subscribe to unlock VIP signals and DBot downloads.</p>
+          </div>
+        </div>
+        <div class="status-actions">
+          <div style="min-width:220px;">
+            <label for="renew-plan" class="sr-only">Select plan</label>
+            <select id="renew-plan" style="width:100%; padding:0.75rem 0.85rem; background:#0d131a; border:1px solid #2a3a4d; border-radius:10px; color:var(--text); font-size:0.9rem;">
+              <option value="basic">Basic Signals — KES 1,300/month</option>
+              <option value="pro">Pro Signals + DBots — KES 2,500/month</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="renew-btn" type="button">
+            <span id="renew-btn-label">Renew Now</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="dash-grid">
+        <!-- Signals Feed -->
+        <section class="dash-card" aria-label="Live synthetic signals feed">
+          <div class="dash-card-header">
+            <div>
+              <h2>Live Synthetic Signals Feed</h2>
+              <p>Latest setups for Volatility, Boom, Crash, and Step Index.</p>
+            </div>
+            <span class="live-badge"><span class="pulse"></span> VIP FEED</span>
+          </div>
+
+          <div id="signals-locked" class="locked-overlay">
+            <div class="lock-icon">🔒</div>
+            <h3>VIP signals are locked</h3>
+            <p>Subscribe to a plan to view live signal entries, stop loss, take profit levels, and status updates.</p>
+            <a class="btn btn-primary btn-sm" href="#status-banner" onclick="document.getElementById('renew-btn').focus(); return false;">Unlock access</a>
+          </div>
+
+          <div id="signals-content" style="display:none;">
+            <div class="signals-table-wrap">
+              <table class="signals-table" aria-label="Signals table">
+                <thead>
+                  <tr>
+                    <th>Index</th>
+                    <th>Direction</th>
+                    <th>Entry</th>
+                    <th>Stop Loss</th>
+                    <th>Take Profit</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="signals-body">
+                  <tr><td colspan="7" class="empty-state">No signals loaded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted-note">Signals are educational and time-sensitive. Always manage risk and verify prices on your Deriv platform before entering.</p>
+          </div>
+        </section>
+
+        <!-- Right column -->
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <!-- DBot Vault -->
+          <section class="dash-card" aria-label="DBot XML vault">
+            <div class="dash-card-header">
+              <div>
+                <h2>DBot .xml Vault</h2>
+                <p>Secure downloads for Pro members.</p>
+              </div>
+            </div>
+
+            <div id="bots-locked" class="locked-overlay">
+              <div class="lock-icon">🔒</div>
+              <h3>DBot vault is locked</h3>
+              <p>Pro members can download automated Deriv DBot XML files from a secure private vault.</p>
+              <a class="btn btn-primary btn-sm" href="#status-banner" onclick="document.getElementById('renew-btn').focus(); return false;">Get Pro access</a>
+            </div>
+
+            <div id="bots-content" style="display:none;">
+              <div class="bot-list" id="bots-list">
+                <div class="empty-state">No DBots available.</div>
+              </div>
+              <p class="muted-note">Downloads are provided to active subscribers. Do not share your files publicly.</p>
+            </div>
+          </section>
+
+          <!-- Community -->
+          <section class="dash-card" aria-label="Private community">
+            <div class="dash-card-header">
+              <div>
+                <h2>Private Community</h2>
+                <p>Get updates and support in the VIP group.</p>
+              </div>
+            </div>
+
+            <div id="community-locked" class="locked-overlay">
+              <div class="lock-icon">🔒</div>
+              <h3>Community link locked</h3>
+              <p>Active members get access to the private Telegram/Discord community.</p>
+            </div>
+
+            <div id="community-content" style="display:none;">
+              <div class="community-box">
+                <h3>Join the VIP group</h3>
+                <p>Get signal alerts, bot update announcements, and community support.</p>
+                <a class="btn btn-primary btn-sm" data-telegram-link href="#" target="_blank" rel="noopener noreferrer">Open VIP Community</a>
+              </div>
+              <p class="muted-note">Do not share the invite link publicly. Access is for active subscribers.</p>
+            </div>
+          </section>
+
+          <!-- Support -->
+          <section class="dash-card" aria-label="Support">
+            <div class="dash-card-header" style="margin-bottom:0; padding-bottom:0; border-bottom:none;">
+              <div>
+                <h2>Need help?</h2>
+                <p>Contact support for account, payment, or access issues.</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
+              <a class="btn btn-outline btn-sm" data-support-mailto href="mailto:support@yourdomain.co.ke">Email support</a>
+              <a class="btn btn-outline btn-sm" data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="disclaimer-box" style="margin-top:1.5rem;">
+        <strong>Risk disclaimer:</strong> Trading Deriv synthetic indices carries high risk and may result in loss of capital. ProTrade signals and DBots are provided for educational purposes only and do not constitute financial or investment advice. ProTrade is an independent partner and is not owned by Deriv.
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <p>&copy; <span id="footer-year"></span> ProTrade. Independent partner, not owned by Deriv. Trading involves risk.</p>
+        <p><a href="terms.html">Terms</a> &nbsp;|&nbsp; <a href="privacy.html">Privacy</a> &nbsp;|&nbsp; <a data-support-email href="mailto:support@yourdomain.co.ke">support@yourdomain.co.ke</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Frontend scripts (PHP/MySQL backend will handle auth, data, and payments) -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
