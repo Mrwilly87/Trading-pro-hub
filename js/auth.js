@@ -24,6 +24,55 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    const csrfForms = document.querySelectorAll("#login-form, #register-form");
+    let csrfReady = Promise.resolve();
+
+    if (csrfForms.length) {
+      csrfReady = fetch("backend/auth/session_check.php", { credentials: "same-origin" })
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          if (!data.csrf_token) return;
+          csrfForms.forEach(function (form) {
+            let input = form.querySelector('input[name="csrf_token"]');
+            if (!input) {
+              input = document.createElement("input");
+              input.type = "hidden";
+              input.name = "csrf_token";
+              form.appendChild(input);
+            }
+            input.value = data.csrf_token;
+          });
+        })
+        .catch(function () {});
+
+      csrfForms.forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+          if (form.querySelector('input[name="csrf_token"]')) return;
+          event.preventDefault();
+          csrfReady.then(function () {
+            if (form.querySelector('input[name="csrf_token"]')) form.submit();
+          });
+        }, true);
+      });
+    }
+
+    const authError = getParam("error");
+    const authMessages = {
+      required: "Please complete all required fields.",
+      email: "Please enter a valid email address.",
+      password_short: "Password must be at least 8 characters.",
+      password_mismatch: "Passwords do not match.",
+      email_exists: "An account with that email already exists.",
+      invalid: "The email or password is incorrect.",
+      disabled: "This account is inactive or disabled.",
+      server: "Something went wrong. Please try again.",
+      csrf: "Your session expired. Please refresh and try again."
+    };
+    if (authError && authMessages[authError]) {
+      if ($("login-message")) showMessage("login-message", authMessages[authError], "error");
+      if ($("register-message")) showMessage("register-message", authMessages[authError], "error");
+    }
+
     // Preselect plan on register page from ?plan=
     const planParam = (getParam("plan") || "").toLowerCase();
     const planSelect = $("plan");
@@ -81,7 +130,7 @@
 
         if (!name) { e.preventDefault(); return showMessage("register-message", "Please enter your full name.", "error"); }
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.preventDefault(); return showMessage("register-message", "Please enter a valid email address.", "error"); }
-        if (password.length < 6) { e.preventDefault(); return showMessage("register-message", "Password must be at least 6 characters.", "error"); }
+        if (password.length < 8) { e.preventDefault(); return showMessage("register-message", "Password must be at least 8 characters.", "error"); }
         if (password !== confirm) { e.preventDefault(); return showMessage("register-message", "Passwords do not match.", "error"); }
       });
     }

@@ -23,7 +23,7 @@ DROP TABLE IF EXISTS `download_history`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `download_history` (
-  `id` int NOT NULL AUTOINCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL,
   `bot_id` int NOT NULL,
   `download_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -93,13 +93,14 @@ CREATE TABLE `payment_records` (
   `user_id` int NOT NULL,
   `subscription_id` int NOT NULL,
   `reference` varchar(100) NOT NULL,
-  `amount` decimal(10,0) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
   `currency` varchar(10) NOT NULL,
   `payment_method` varchar(50) NOT NULL,
   `status` text NOT NULL,
   `paid_at` datetime NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
+  UNIQUE KEY `reference` (`reference`),
   KEY `subscription_id_idx` (`subscription_id`),
   KEY `fk_payment_records_user` (`user_id`),
   CONSTRAINT `fk_payment_records_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE RESTRICT ON UPDATE CASCADE,
@@ -118,12 +119,13 @@ CREATE TABLE `subscription_plan` (
   `plan_id` int NOT NULL AUTO_INCREMENT,
   `plan_code` varchar(50) NOT NULL,
   `plan_name` varchar(100) NOT NULL,
-  `price_ksh` decimal(10,0) NOT NULL,
-  `price_usd` decimal(10,0) NOT NULL,
+  `price_ksh` decimal(10,2) NOT NULL,
+  `price_usd` decimal(10,2) NOT NULL,
   `duration_days` int NOT NULL,
   `description` text NOT NULL,
   `status` text NOT NULL,
-  PRIMARY KEY (`plan_id`)
+  PRIMARY KEY (`plan_id`),
+  UNIQUE KEY `plan_code` (`plan_code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -140,9 +142,9 @@ CREATE TABLE `trading_signal` (
   `market` varchar(50) NOT NULL,
   `trading_pair` varchar(50) NOT NULL,
   `direction` text NOT NULL,
-  `entry_price` decimal(10,0) NOT NULL,
-  `stop_loss` decimal(10,0) NOT NULL,
-  `take_profit` decimal(10,0) NOT NULL,
+  `entry_price` decimal(20,10) NOT NULL,
+  `stop_loss` decimal(20,10) NOT NULL,
+  `take_profit` decimal(20,10) NOT NULL,
   `status` text NOT NULL,
   `notes` text NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
