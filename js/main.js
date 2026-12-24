@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  // Enable CSS scroll-reveal initial state only when JS is running
+  document.documentElement.classList.add('js-reveal');
+
   var cfg = window.PROTRADE_CONFIG || {};
 
   // Footer year
@@ -83,14 +86,65 @@
     document.querySelectorAll(selector).forEach(function (el) { el.textContent = text; });
   }
 
-  setHrefAll('[data-deriv-link]', cfg.derivAffiliateLink || '#');
   setHrefAll('[data-whatsapp-link]', cfg.whatsappLink || '#');
   setHrefAll('[data-telegram-link]', cfg.telegramLink || '#');
+  setHrefAll('[data-telegram-public-link]', cfg.telegramPublicLink || cfg.telegramLink || '#');
   if (cfg.supportEmail) {
     setHrefAll('[data-support-mailto]', 'mailto:' + cfg.supportEmail);
     setHrefAll('[data-support-email]', 'mailto:' + cfg.supportEmail);
     setTextAll('[data-support-email]', cfg.supportEmail);
+    setTextAll('[data-support-email-text]', cfg.supportEmail);
   }
+  if (cfg.whatsappDisplay) {
+    setTextAll('[data-whatsapp-display]', cfg.whatsappDisplay);
+  }
+  if (cfg.businessLocation) {
+    setTextAll('[data-business-location]', cfg.businessLocation);
+  }
+
+  // Trust badges marquee: repeat complete 5-badge groups evenly for a seamless slow right-to-left loop
+  (function () {
+    var marquee = document.querySelector('.trust-marquee');
+    var track = marquee && marquee.querySelector('.trust-track');
+    var group = track && track.querySelector('.trust-group');
+    if (!marquee || !track || !group) return;
+
+    var sample = group.cloneNode(true);
+    sample.removeAttribute('aria-hidden');
+    if (!sample.children.length) return;
+
+    function build() {
+      // Measure one clean, complete group before rendering the loop
+      var probe = sample.cloneNode(true);
+      probe.style.visibility = 'hidden';
+      probe.style.position = 'absolute';
+      track.innerHTML = '';
+      track.appendChild(probe);
+      var singleWidth = probe.scrollWidth;
+      probe.remove();
+
+      // Even number of identical groups guarantees -50% is an exact whole number of groups
+      var groups = Math.max(2, Math.ceil((marquee.clientWidth * 2) / Math.max(singleWidth, 1)));
+      if (groups % 2 !== 0) groups += 1;
+
+      track.innerHTML = '';
+      for (var i = 0; i < groups; i++) {
+        var g = sample.cloneNode(true);
+        if (i > 0) g.setAttribute('aria-hidden', 'true');
+        track.appendChild(g);
+      }
+
+      // Keep the movement slow and steady (~26px/s) at any screen size
+      track.style.animationDuration = ((singleWidth * groups / 2) / 26).toFixed(1) + 's';
+    }
+
+    build();
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(build, 150);
+    });
+  })();
 
   // Cookie consent banner (Accept All / Essential Only)
   (function () {
@@ -129,5 +183,37 @@
     var essentialOnly = document.getElementById('cookie-essential-only');
     if (acceptAll) acceptAll.addEventListener('click', function () { saveChoice('all'); });
     if (essentialOnly) essentialOnly.addEventListener('click', function () { saveChoice('essential'); });
+  })();
+
+  // Subtle scroll fade-up (IntersectionObserver; fast 0.4s, no waiting on mobile)
+  (function () {
+    var targets = document.querySelectorAll('.reveal');
+    if (!targets.length) return;
+    if (!('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(targets, function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    Array.prototype.forEach.call(targets, function (el) { observer.observe(el); });
+  })();
+
+  // Smooth FAQ accordion (CSS grid-template-rows: 0fr -> 1fr)
+  (function () {
+    var questions = document.querySelectorAll('.faq-question');
+    Array.prototype.forEach.call(questions, function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        if (!item) return;
+        var open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
   })();
 })();

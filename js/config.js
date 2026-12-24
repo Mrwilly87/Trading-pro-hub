@@ -1,21 +1,36 @@
 ﻿/**
- * PROTRADE frontend configuration
+ * Trading Pro Hub frontend configuration
  * Backend: PHP + MySQL (handled separately)
  * Update these values for your live domain.
  */
 window.PROTRADE_CONFIG = {
   // --- Branding / domain ---
   siteName: "Trading Pro Hub",
-  domain: "https://yourdomain.co.ke",
-  supportEmail: "support@yourdomain.co.ke",
+  businessName: "Trading Pro Hub",
+  businessLocation: "Nairobi, Kenya",
+  domain: "https://tradingprohub.co.ke",
+  supportEmail: "support@tradingprohub.co.ke",
+  // Use your active Kenyan WhatsApp number in international format (no +, no spaces)
   whatsappNumber: "254700000000",
+  whatsappDisplay: "+254 700 000 000",
   whatsappLink: "https://wa.me/254700000000?text=Hi%20Trading%20Pro%20Hub%20Support%2C%20I%20need%20help%20with...",
+  // Private VIP/mentorship community (shared after payment/activation)
   telegramLink: "https://t.me/your_vip_group",
+  // Free public channel for previews/weekly recaps (safe to show publicly)
+  telegramPublicLink: "https://t.me/tradingprohub",
 
-  // --- Deriv / Forex affiliate links ---
-  derivAffiliateLink: "https://track.deriv.com/_YOUR_AFFILIATE_TOKEN_/1/",
-  derivAppId: "1089",
+  // --- Forex broker affiliate link ---
   forexBrokerLink: "https://your-forex-broker-affiliate-link.com",
+
+  // --- Market data (for js/forex-feed.js) ---
+  // Recommended: put your Twelve Data API key in config/twelvedata.php (server-side proxy keeps it private).
+  // Get a free key at https://twelvedata.com/ (free plan: 8 requests/minute).
+  marketData: {
+    provider: "twelvedata", // "twelvedata" (Twelve Data + fallback) or "auto" (no-key sources only)
+    proxyUrl: "backend/market/forex_quotes.php",
+    twelveDataApiKey: "",   // Optional direct key for static hosting without PHP; prefer config/twelvedata.php
+    refreshMs: 60000        // 60s respects the Twelve Data free-tier rate limit
+  },
 
   // --- Pricing plans (KES) ---
   plans: {
@@ -26,7 +41,7 @@ window.PROTRADE_CONFIG = {
       priceUsd: 10,
       interval: "monthly",
       features: [
-        "Deriv & Forex trading signals",
+        "Daily Forex trading signals",
         "Entry, Stop Loss & Take Profit levels",
         "Live dashboard signal feed",
         "WhatsApp/Telegram community access",
@@ -67,10 +82,10 @@ window.PROTRADE_CONFIG = {
       priceUsd: 40,
       interval: "monthly",
       features: [
-        "Guided trading mentorship",
+        "Guided Forex trading mentorship",
         "Live Q&A and strategy sessions",
         "Private Telegram mentorship channel access after payment",
-        "Deriv & Forex learning support",
+        "Forex learning support",
         "Community support"
       ]
     }

@@ -7,6 +7,10 @@ desktop.ini
 
 # Secrets / environment
 backend/config.php
+config/db.php
+config/paystack.php
+config/twelvedata.php
+backend/market/cache/*.json
 .env
 .env.*
 

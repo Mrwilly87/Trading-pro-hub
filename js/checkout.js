@@ -3,6 +3,10 @@
  * Handles pricing button clicks and Paystack checkout handoff.
  *
  * Member 3: Wire Paystack Inline (M-Pesa STK / Card) here.
+ *
+ * Important (Kenya trust): configure your Paystack dashboard to display the
+ * legitimate registered business/merchant name (e.g. "Trading Pro Hub") so the
+ * M-Pesa STK push shows a recognizable name to customers.
  * - Set PAYSTACK_PUBLIC_KEY
  * - Replace the placeholder startCheckout() with PaystackPop.setup(...)
  * - On success, call your backend to verify and unlock (webhook handles final truth).
