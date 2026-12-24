@@ -9,6 +9,9 @@ desktop.ini
 backend/config.php
 .env
 .env.*
+# Database credentials
+config/db.php
+test_connection.php
 
 # Private paid assets (keep .htaccess)
 private_vault/*
