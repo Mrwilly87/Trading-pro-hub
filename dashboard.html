@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ProTrade member dashboard. Access VIP signals, DBot downloads, and subscription management.">
+  <meta name="description" content="Trading Pro Hub member dashboard. Access VIP signals, bot downloads, and subscription management.">
   <meta name="robots" content="noindex,nofollow">
-  <title>Dashboard | ProTrade</title>
+  <title>Dashboard | Trading Pro Hub</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="dashboard">
   <header class="site-header">
     <div class="container">
       <div class="nav-wrap">
-        <a class="brand" href="index.html" aria-label="ProTrade home">
-          <span class="brand-mark">P</span>
-          <span>Pro<span class="accent">Trade</span></span>
+        <a class="brand" href="index.html" aria-label="Trading Pro Hub home">
+          <img src="logo.png" class="brand-mark" alt="Trading Pro Hub logo">
+          <span>Trading Pro <span class="accent">Hub</span></span>
         </a>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
           <span></span><span></span><span></span>
@@ -41,7 +44,7 @@
         <div>
           <p class="section-kicker">Member dashboard</p>
           <h1>Welcome, <span id="welcome-name">Trader</span></h1>
-          <p>Manage your subscription, view live VIP signals, and download your DBot files.</p>
+          <p>Manage your subscription, view Forex signals, and download your MT4/MT5 bot files.</p>
         </div>
         <div>
           <button class="btn btn-outline btn-sm" id="refresh-dashboard-btn" type="button">Refresh</button>
@@ -81,14 +84,16 @@
         <section class="dash-card" aria-label="Live synthetic signals feed">
           <div class="dash-card-header">
             <div>
-              <h2>Live Synthetic Signals Feed</h2>
-              <p>Latest setups for Volatility, Boom, Crash, and Step Index.</p>
+              <h2>Live Forex Signals Feed</h2>
+              <p>Latest Forex setups with entry, stop loss, and take profit.</p>
             </div>
             <span class="live-badge"><span class="pulse"></span> VIP FEED</span>
           </div>
 
           <div id="signals-locked" class="locked-overlay">
-            <div class="lock-icon">🔒</div>
+            <div class="lock-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+            </div>
             <h3>VIP signals are locked</h3>
             <p>Subscribe to a plan to view live signal entries, stop loss, take profit levels, and status updates.</p>
             <a class="btn btn-primary btn-sm" href="#status-banner" onclick="document.getElementById('renew-btn').focus(); return false;">Unlock access</a>
@@ -113,7 +118,18 @@
                 </tbody>
               </table>
             </div>
-            <p class="muted-note">Signals are educational and time-sensitive. Always manage risk and verify prices on your Deriv platform before entering.</p>
+            <template id="signal-row-template">
+              <tr>
+                <td data-signal="pair"></td>
+                <td data-signal="direction"></td>
+                <td><span data-signal="entry"></span> <button class="copy-level-btn" type="button" data-copy-field="entry" aria-label="Copy entry price"><span class="copy-icon" aria-hidden="true">&#10697;</span><span class="copy-label">Copy</span></button></td>
+                <td><span data-signal="sl"></span> <button class="copy-level-btn" type="button" data-copy-field="sl" aria-label="Copy stop loss"><span class="copy-icon" aria-hidden="true">&#10697;</span><span class="copy-label">Copy</span></button></td>
+                <td><span data-signal="tp1"></span> <button class="copy-level-btn" type="button" data-copy-field="tp1" aria-label="Copy take profit 1"><span class="copy-icon" aria-hidden="true">&#10697;</span><span class="copy-label">Copy</span></button></td>
+                <td data-signal="status"></td>
+                <td data-signal="time"></td>
+              </tr>
+            </template>
+            <p class="muted-note">Signals are educational and time-sensitive. Always manage risk and verify prices on your broker platform before entering.</p>
           </div>
         </section>
 
@@ -129,7 +145,9 @@
             </div>
 
             <div id="bots-locked" class="locked-overlay">
-              <div class="lock-icon">🔒</div>
+              <div class="lock-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+            </div>
               <h3>Bot vault is locked</h3>
               <p>Subscribers can download MT4/MT5 Expert Advisors and preset files from a secure private vault.</p>
               <a class="btn btn-primary btn-sm" href="#status-banner" onclick="document.getElementById('renew-btn').focus(); return false;">Unlock access</a>
@@ -153,7 +171,9 @@
             </div>
 
             <div id="community-locked" class="locked-overlay">
-              <div class="lock-icon">🔒</div>
+              <div class="lock-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+            </div>
               <h3>Community link locked</h3>
               <p>Active members get access to the private Telegram/Discord community.</p>
             </div>
@@ -177,24 +197,32 @@
               </div>
             </div>
             <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.5rem;">
-              <a class="btn btn-outline btn-sm" data-support-mailto href="mailto:support@yourdomain.co.ke">Email support</a>
-              <a class="btn btn-outline btn-sm" data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn btn-outline btn-sm" data-support-mailto href="mailto:support@tradingprohub.co.ke">Email support</a>
+              <a class="btn btn-outline btn-sm" data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer">WhatsApp: <span data-whatsapp-display>+254 700 000 000</span></a>
+              <a class="btn btn-outline btn-sm" data-telegram-public-link href="https://t.me/tradingprohub" target="_blank" rel="noopener noreferrer">Free Telegram channel</a>
             </div>
+            <p class="text-muted" style="font-size:0.75rem; margin:0.75rem 0 0;">Trading Pro Hub &bull; <span data-business-location>Nairobi, Kenya</span> &bull; <span data-support-email-text>support@tradingprohub.co.ke</span></p>
           </section>
         </div>
       </div>
 
       <div class="disclaimer-box" style="margin-top:1.5rem;">
-        <strong>Risk disclaimer:</strong> Trading Deriv synthetic indices carries high risk and may result in loss of capital. ProTrade signals and DBots are provided for educational purposes only and do not constitute financial or investment advice. ProTrade is an independent partner and is not owned by Deriv.
+        <strong>Risk disclaimer:</strong> Forex trading carries high risk and may result in loss of capital. Trading Pro Hub signals and bots are provided for educational purposes only and do not constitute financial or investment advice.
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="border-top:none; padding-top:0;">
-        <p>&copy; <span id="footer-year"></span> ProTrade. Independent partner, not owned by Deriv. Trading involves risk.</p>
-        <p><a href="terms.html">Terms</a> &nbsp;|&nbsp; <a href="privacy.html">Privacy</a> &nbsp;|&nbsp; <a data-support-email href="mailto:support@yourdomain.co.ke">support@yourdomain.co.ke</a></p>
+      <div class="footer-contact-bar">
+        <span><strong>Trading Pro Hub</strong></span>
+        <span data-business-location>Nairobi, Kenya</span>
+        <span>WhatsApp: <a data-whatsapp-link href="https://wa.me/254700000000" target="_blank" rel="noopener noreferrer" data-whatsapp-display>+254 700 000 000</a></span>
+        <span>Email: <a data-support-email href="mailto:support@tradingprohub.co.ke">support@tradingprohub.co.ke</a></span>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Trading Pro Hub. Forex trading and automated EAs carry real market risk and may result in loss of capital. Past performance does not guarantee future results. Not investment advice.</p>
+        <p><a href="terms.html">Terms</a> &nbsp;|&nbsp; <a href="privacy.html">Privacy</a> &nbsp;|&nbsp; <a data-support-email href="mailto:support@tradingprohub.co.ke">support@tradingprohub.co.ke</a></p>
       </div>
     </div>
   </footer>

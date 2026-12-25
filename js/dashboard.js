@@ -59,6 +59,65 @@
     if (urlPlan && sel.querySelector(`option[value="${urlPlan}"]`)) sel.value = urlPlan;
   }
 
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); resolve(); }
+      catch (err) { reject(err); }
+      ta.remove();
+    });
+  }
+
+  // One-tap "✓ Copied" tooltip morph for Entry / SL / TP1 buttons
+  function copyLevel(btn) {
+    var value = btn.getAttribute("data-copy");
+    if (!value && btn.hasAttribute("data-copy-field")) {
+      var field = btn.getAttribute("data-copy-field");
+      var cell = btn.closest("td") || btn.parentElement;
+      var el = cell && cell.querySelector('[data-signal="' + field + '"]');
+      if (el) value = el.textContent.trim();
+    }
+    if (!value) return;
+
+    copyText(value).then(function () {
+      var icon = btn.querySelector(".copy-icon");
+      var label = btn.querySelector(".copy-label");
+      if (icon) icon.textContent = "✓";
+      if (label) label.textContent = "Copied";
+      else btn.textContent = "✓ Copied";
+      btn.classList.add("copied");
+      btn.setAttribute("aria-label", "Copied " + value);
+      window.clearTimeout(btn._copyTimer);
+      btn._copyTimer = window.setTimeout(function () {
+        btn.classList.remove("copied");
+        if (icon) icon.textContent = "\u29C9";
+        if (label) label.textContent = "Copy";
+        btn.setAttribute("aria-label", "Copy " + (btn.getAttribute("data-copy-field") || "level"));
+      }, 1500);
+    }).catch(function () {
+      showDashMessage("Could not copy to clipboard.", "error");
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".copy-level-btn") : null;
+    if (btn) {
+      e.preventDefault();
+      copyLevel(btn);
+    }
+  });
+
+  window.ProTradeDashboard = { copyLevel: copyLevel };
+
   document.addEventListener("DOMContentLoaded", function () {
     const page = document.body.getAttribute("data-page");
     if (page !== "dashboard") return;
@@ -83,7 +142,7 @@
     }
 
     // Hydrate support/community links from config
-    const mail = (cfg.supportEmail || "support@yourdomain.co.ke");
+    const mail = (cfg.supportEmail || "support@tradingprohub.co.ke");
     document.querySelectorAll("[data-support-mailto]").forEach((a) => { a.href = "mailto:" + mail; });
     document.querySelectorAll("[data-support-email]").forEach((a) => { a.textContent = mail; a.href = "mailto:" + mail; });
     document.querySelectorAll("[data-whatsapp-link]").forEach((a) => { a.href = cfg.whatsappLink || "#"; });

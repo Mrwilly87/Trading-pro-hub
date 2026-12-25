@@ -1,6 +1,6 @@
-# Trading Pro Hub (ProTrade)
+﻿# Trading Pro Hub
 
-A mobile-first membership web platform for Deriv & Forex trading signals and automated Forex Expert Advisors (MT4/MT5 Bots), powered by a PHP and MySQL backend with Paystack subscription billing.
+A mobile-first membership web platform for Forex trading signals and automated Forex Expert Advisors (MT4/MT5 Bots), powered by a PHP and MySQL backend with Paystack subscription billing.
 
 ## Tech Stack
 
@@ -62,7 +62,7 @@ trading-pro-hub/
 
 ## Key Features & Architecture
 
-1. **Live Market Feeds:** Real-time Deriv synthetic index prices (`js/deriv-feed.js`) and major Forex pair tickers (`js/forex-feed.js`).
+1. **Live Market Feeds:** Twelve Data live Forex/gold quotes via a cached server-side proxy (`backend/market/forex_quotes.php` + `js/forex-feed.js`), with automatic no-key fallback sources when no API key is configured.
 2. **Deriv & Forex Signals:** Structured trade setups stored in MySQL (`signals` table) with Entry, Stop Loss (SL), and Take Profit (TP) levels.
 3. **Protected Forex Bot Vault:** MT4/MT5 Expert Advisors (`.ex4`, `.ex5`) and `.set` preset files are stored inside `private_bots/` (blocked from direct URL access via `.htaccess`) and streamed only through `backend/bots/download_bot.php` after verifying an active `forex_bot` or `pro_bundle` subscription.
 4. **Paystack Subscription Billing:** Supports automated subscription activation (`signals_only`, `forex_bot`, or `pro_bundle`) via `js/checkout.js` and `backend/payments/verify_paystack.php`.
@@ -86,7 +86,8 @@ cd Trading-pro-hub
 3. Import `database/schema.sql` (and optionally `database/seed.sql` for test data).
 4. Copy `config/db.example.php` to `config/db.php` and update your local MySQL credentials.
 5. Copy `config/paystack.example.php` to `config/paystack.php` and add your Paystack test keys.
-6. Update `js/config.js` with your local/live domain, support contacts, broker affiliate links, and plan prices.
+6. Copy `config/twelvedata.example.php` to `config/twelvedata.php` and add your free Twelve Data API key (https://twelvedata.com/). The proxy caches quotes for 15s and the page refreshes every 60s to stay within the free 8 requests/minute limit. Without a key, the ticker falls back to delayed free sources.
+7. Update `js/config.js` with your local/live domain, support contacts, broker affiliate links, and plan prices.
 
 ### 3. Run the Application
 
@@ -100,7 +101,7 @@ http://localhost/trading-pro-hub/index.html
 
 - Never push directly to `main`.
 - Create a dedicated feature branch for every task (`git checkout -b feature/your-task-name`).
-- Never commit `config/db.php` or `config/paystack.php`.
+- Never commit `config/db.php`, `config/paystack.php`, or `config/twelvedata.php`.
 - If you modify any MySQL table structure, export the updated schema into `database/schema.sql` before opening a Pull Request.
 
 ## Frontend/Backend Handoff Notes
@@ -110,3 +111,4 @@ http://localhost/trading-pro-hub/index.html
 - Login form posts to `login.php` (frontend) / backend auth endpoint integration as agreed by the team.
 - Register form posts to `register.php` (frontend) / backend auth endpoint integration as agreed by the team.
 - Keep bot files private and serve downloads only after server-side subscription checks.
+

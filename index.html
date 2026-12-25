@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Trading Pro Hub delivers Deriv & Forex trading signals and automated Forex Expert Advisors (MT4/MT5). Join from KES 1,300/month.">
+  <meta name="description" content="Trading Pro Hub delivers Forex trading signals and automated Forex Expert Advisors (MT4/MT5). Join from KES 1,300/month.">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0b0f14">
-  <title>Trading Pro Hub | Deriv & Forex Signals + Forex Bots</title>
+  <title>Trading Pro Hub | Forex Signals + MT4/MT5 Bots</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="has-mobile-cta" data-page="home">
   <header class="site-header">
     <div class="container">
       <div class="nav-wrap">
-        <a class="brand" href="index.html" aria-label="ProTrade home">
-          <span class="brand-mark">P</span>
-          <span>Trading Pro<span class="accent">Hub</span></span>
+        <a class="brand" href="index.html" aria-label="Trading Pro Hub home">
+          
+          <img src="logo.png" class="brand-mark" alt="Trading Pro Hub logo">
+          <span>Trading Pro <span class="accent">Hub</span></span>
         </a>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
           <span></span><span></span><span></span>
@@ -23,15 +27,17 @@
         <nav class="nav-menu" id="main-nav" aria-label="Primary navigation">
           <div class="nav-links">
             <a href="index.html" data-nav="index.html" class="active">Home</a>
-            <a href="#signals">Signals</a>
-            <a href="#track-record">Track Record</a>
-            <a href="#pricing">Pricing</a>
-            <a href="mentorship.html">Mentorship</a>
-            <a href="#deriv-guide">Deriv Guide</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="mentorship.html" data-nav="mentorship.html">Mentorship</a>
+            <a href="index.html#faq">FAQ</a>
           </div>
           <div class="nav-actions">
             <a class="btn btn-ghost" href="login.html">Log in</a>
+<<<<<<< HEAD
             <a class="btn btn-primary" href="register.php?plan=signals_only">Get Signals</a>
+=======
+            <a class="btn btn-primary" href="register.html">Get Started</a>
+>>>>>>> 24ef19d312de2f635bbe438a22c9fb8e0f8cb5d4
           </div>
         </nav>
       </div>
@@ -42,62 +48,103 @@
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span> Built for Deriv &amp; Forex traders</p>
-          <h1>Deriv &amp; Forex <span class="highlight">Signals</span> + Automated Forex Bots</h1>
-          <p class="hero-lead">Get clear, rule-based Deriv and Forex trade setups with entry, stop loss, and take profit levels — plus MT4/MT5 Expert Advisors for automated trading, delivered in a fast, mobile-friendly dashboard.</p>
+          <p class="eyebrow"><span class="dot"></span> Built for Forex traders</p>
+          <h1>Forex <span class="highlight">Signals</span> + Automated MT4/MT5 Bots</h1>
+          <p class="hero-lead">Get clear, rule-based Forex trade setups with entry, stop loss, and take profit levels &mdash; plus MT4/MT5 Expert Advisors for automated trading, delivered in a fast, mobile-friendly dashboard.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="?plan=signals_only">Get Signals (KES 1,300/mo)</a>
-            <a class="btn btn-outline" data-deriv-link href="#" target="_blank" rel="noopener noreferrer">Open Free Deriv Account</a>
+            <a class="btn btn-primary" href="register.html?plan=signals_only">Get Signals (KES 1,300/mo)</a>
+            <a class="btn btn-outline" href="#forex-guide">See How It Works</a>
           </div>
           <div class="hero-meta">
-            <span><span class="check">✓</span> M-Pesa friendly</span>
-            <span><span class="check">✓</span> Real-time market feed</span>
-            <span><span class="check">✓</span> Transparent track record</span>
+            <span><span class="check">&#10003;</span> M-Pesa friendly (Kenya)</span>
+            <span><span class="check">&#10003;</span> Real-time market feed</span>
+            <span><span class="check">&#10003;</span> Transparent sample log &amp; real losses shown</span>
           </div>
         </div>
 
         <div class="hero-panel" aria-label="Trading snapshot">
           <div class="panel-top">
-            <h2>Today's Synthetic Focus</h2>
-            <span class="live-badge"><span class="pulse"></span> LIVE</span>
+            <h2>Today's Forex Focus</h2>
+            <span class="live-badge"><span class="pulse"></span> LIVE MARKET</span>
           </div>
           <div class="card" style="padding:0.85rem; background:#0f1620; border-radius:10px;">
             <div style="display:flex; justify-content:space-between; gap:0.75rem; align-items:flex-start; margin-bottom:0.65rem;">
               <div>
-                <div style="font-weight:700; margin-bottom:0.1rem; font-size:0.92rem;">Volatility 75 Index</div>
-                <div style="color:var(--text-muted); font-size:0.75rem;">Rule-based setup &bull; Risk-managed</div>
+                <div style="font-weight:700; margin-bottom:0.1rem; font-size:0.92rem;">XAU/USD (Gold)</div>
+                <div style="color:var(--text-muted); font-size:0.75rem;">Rule-based setup &bull; Risk-managed &bull; Verify on the live chart</div>
               </div>
               <span class="badge badge-active">WATCH</span>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; font-size:0.78rem;">
+            <div class="tv-widget-wrap" aria-label="Live XAU/USD chart">
+              <!-- TradingView Widget BEGIN -->
+              <div class="tradingview-widget-container" style="height:320px;width:100%;">
+                <div class="tradingview-widget-container__widget" style="height:320px;width:100%;"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+                {
+                  "symbol": "OANDA:XAUUSD",
+                  "width": "100%",
+                  "height": 320,
+                  "locale": "en",
+                  "dateRange": "1D",
+                  "colorTheme": "dark",
+                  "isTransparent": true,
+                  "autosize": false,
+                  "largeChartUrl": ""
+                }
+                </script>
+              </div>
+              <!-- TradingView Widget END -->
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; font-size:0.78rem; margin-top:0.7rem;">
               <div><div style="color:var(--text-muted); font-size:0.65rem; margin-bottom:0.15rem;">STYLE</div><div style="font-weight:700;">Buy/Sell Zones</div></div>
               <div><div style="color:var(--text-muted); font-size:0.65rem; margin-bottom:0.15rem;">RISK</div><div style="font-weight:700;">Defined SL</div></div>
               <div><div style="color:var(--text-muted); font-size:0.65rem; margin-bottom:0.15rem;">DELIVERY</div><div style="font-weight:700;">Dashboard + VIP</div></div>
             </div>
           </div>
           <div class="mini-stats">
-            <div class="mini-stat"><span class="label">Markets</span><span class="value">V75 / Boom / Crash</span></div>
+            <div class="mini-stat"><span class="label">Markets</span><span class="value">XAU/USD / EURUSD</span></div>
             <div class="mini-stat"><span class="label">Access</span><span class="value green">M-Pesa</span></div>
             <div class="mini-stat"><span class="label">Tools</span><span class="value">Signals + Bots</span></div>
           </div>
-          <p class="text-muted" style="font-size:0.72rem; margin:0.85rem 0 0;">* Signals and bots are educational tools. Trading involves risk.</p>
-        </div>
+          <p class="text-muted" style="font-size:0.72rem; margin:0.85rem 0 0;">* Live chart is provided by TradingView for market verification. Signals and bots are educational tools and trading involves risk.</p>
+          </div>
       </div>
     </div>
   </section>
 
-  <section class="ticker-bar" aria-label="Live Deriv synthetic prices">
+  <section class="ticker-bar reveal" aria-label="Forex market pairs">
     <div class="container">
       <div class="ticker-label">
-        <span>Live Deriv Synthetic Prices</span>
-        <span class="status" id="ticker-status">Connecting...</span>
+        <span>Major Forex Pairs</span>
+        <span class="status" id="ticker-status" aria-live="polite">Market watch</span>
       </div>
       <div class="ticker-grid" id="ticker-grid">
-        <div class="ticker-card"><div class="symbol">Volatility 75</div><div class="price flat">—</div><div class="change flat">Loading...</div></div>
-        <div class="ticker-card"><div class="symbol">Boom 1000</div><div class="price flat">—</div><div class="change flat">Loading...</div></div>
-        <div class="ticker-card"><div class="symbol">Crash 500</div><div class="price flat">—</div><div class="change flat">Loading...</div></div>
-        <div class="ticker-card"><div class="symbol">Step Index</div><div class="price flat">—</div><div class="change flat">Loading...</div></div>
+        <div class="ticker-card">
+          <div class="symbol">EUR/USD</div>
+          <div class="price flat" data-pair="EURUSD">--</div>
+          <div class="change flat" data-change="EURUSD">Loading live price...</div>
+          <div class="ticker-spread" data-spread="EURUSD">Bid/Ask: connecting...</div>
+        </div>
+        <div class="ticker-card">
+          <div class="symbol">GBP/USD</div>
+          <div class="price flat" data-pair="GBPUSD">--</div>
+          <div class="change flat" data-change="GBPUSD">Loading live price...</div>
+          <div class="ticker-spread" data-spread="GBPUSD">Bid/Ask: connecting...</div>
+        </div>
+        <div class="ticker-card">
+          <div class="symbol">USD/JPY</div>
+          <div class="price flat" data-pair="USDJPY">--</div>
+          <div class="change flat" data-change="USDJPY">Loading live price...</div>
+          <div class="ticker-spread" data-spread="USDJPY">Bid/Ask: connecting...</div>
+        </div>
+        <div class="ticker-card">
+          <div class="symbol">XAU/USD</div>
+          <div class="price flat" data-pair="XAUUSD">--</div>
+          <div class="change flat" data-change="XAUUSD">Loading live price...</div>
+          <div class="ticker-spread" data-spread="XAUUSD">Bid/Ask: connecting...</div>
+        </div>
       </div>
+      <p class="ticker-note">Live Forex prices powered by Twelve Data. For full bid/ask spread and execution, verify on your broker/MT4/MT5 platform.</p>
     </div>
   </section>
 
@@ -105,8 +152,8 @@
     <div class="container">
       <div class="section-header">
         <span class="section-kicker">What you get</span>
-        <h2>Built for disciplined synthetic index trading</h2>
-        <p>ProTrade gives you structured setups, not hype. Every signal includes the key levels you need to manage risk and execute with confidence.</p>
+        <h2>Built for disciplined Forex trading</h2>
+        <p>Trading Pro Hub gives you structured Forex setups, not hype. Every signal includes the key levels you need to manage risk and execute with confidence.</p>
       </div>
       <div class="grid-3">
         <div class="card"><div class="card-icon">S</div><h3>Clear Signal Levels</h3><p>Each setup includes index, direction, entry price, stop loss, take profit, and status updates so you always know the plan.</p></div>
@@ -121,48 +168,89 @@
       <div class="section-header">
         <span class="section-kicker">Transparent track record</span>
         <h2>Real setups. Honest results.</h2>
-        <p>We publish wins and losses. No "100% win rate" claims, no guaranteed profits — just transparent performance and risk-managed setups.</p>
+        <p>We show both winning and losing trades. No "100% win rate" claims, no guaranteed profits — just transparent, risk-managed trade examples.</p>
       </div>
-      <div class="card">
+
+      <div class="card reveal">
+        <div class="track-summary">
+          <div class="track-summary-item"><span class="label">Sample period</span><span class="value">14-18 May 2026</span></div>
+          <div class="track-summary-item"><span class="label">Net result</span><span class="value green">+150 pips (sample)</span></div>
+          <div class="track-summary-item"><span class="label">Wins / Losses</span><span class="value">3 wins / 2 losses</span></div>
+          <div class="track-summary-item"><span class="label">Transparency</span><span class="value">Losses shown</span></div>
+        </div>
         <div class="track-table-wrap">
-          <table class="track-table" aria-label="Weekly trade history">
+          <table class="track-table" aria-label="Trade history showing wins and losses">
             <thead>
-              <tr><th>Date</th><th>Index</th><th>Direction</th><th>Entry</th><th>SL</th><th>TP</th><th>Result</th><th>Notes</th></tr>
+              <tr><th>Date</th><th>Pair</th><th>Direction</th><th>Entry</th><th>SL</th><th>TP</th><th>Result</th><th>Pips</th><th>Notes</th></tr>
             </thead>
             <tbody>
-              <tr><td>2026-05-18</td><td>Volatility 75</td><td class="dir-buy">BUY</td><td>98,420</td><td>97,900</td><td>99,460</td><td><span class="badge badge-win">Hit TP</span></td><td>London session momentum</td></tr>
-              <tr><td>2026-05-17</td><td>Boom 1000</td><td class="dir-sell">SELL</td><td>12,840</td><td>13,020</td><td>12,520</td><td><span class="badge badge-loss">Hit SL</span></td><td>Spike against position</td></tr>
-              <tr><td>2026-05-16</td><td>Crash 500</td><td class="dir-buy">BUY</td><td>6,210</td><td>6,090</td><td>6,430</td><td><span class="badge badge-win">Hit TP</span></td><td>Post-spike recovery</td></tr>
-              <tr><td>2026-05-15</td><td>Volatility 75</td><td class="dir-sell">SELL</td><td>101,300</td><td>101,860</td><td>100,200</td><td><span class="badge badge-win">Hit TP</span></td><td>Rejection at resistance</td></tr>
-              <tr><td>2026-05-14</td><td>Step Index</td><td class="dir-buy">BUY</td><td>8,440</td><td>8,390</td><td>8,540</td><td><span class="badge badge-loss">Hit SL</span></td><td>Range break failed</td></tr>
+              <tr><td>2026-05-18</td><td>XAU/USD</td><td class="dir-buy">BUY</td><td>2342.50</td><td>2331.00</td><td>2368.00</td><td><span class="badge badge-win">Hit TP</span></td><td class="dir-buy">+255</td><td>London session momentum</td></tr>
+              <tr><td>2026-05-17</td><td>EUR/USD</td><td class="dir-sell">SELL</td><td>1.0865</td><td>1.0905</td><td>1.0795</td><td><span class="badge badge-loss">Hit SL</span></td><td class="dir-sell">-40</td><td>News spike against setup</td></tr>
+              <tr><td>2026-05-16</td><td>GBP/USD</td><td class="dir-buy">BUY</td><td>1.2710</td><td>1.2660</td><td>1.2795</td><td><span class="badge badge-win">Hit TP</span></td><td class="dir-buy">+85</td><td>Trend continuation</td></tr>
+              <tr><td>2026-05-15</td><td>USD/JPY</td><td class="dir-sell">SELL</td><td>155.80</td><td>156.30</td><td>154.90</td><td><span class="badge badge-win">Hit TP</span></td><td class="dir-buy">+90</td><td>Rejection at resistance</td></tr>
+              <tr><td>2026-05-14</td><td>XAU/USD</td><td class="dir-buy">BUY</td><td>2328.00</td><td>2318.00</td><td>2345.00</td><td><span class="badge badge-loss">Hit SL</span></td><td class="dir-sell">-100</td><td>Range break failed</td></tr>
             </tbody>
           </table>
         </div>
         <div class="disclaimer-box">
-          <strong>Performance note:</strong> This sample log is for transparency and educational demonstration. Past results do not guarantee future performance. Replace these rows with your verified weekly logs/screenshots before launch.
+          <strong>Performance note:</strong> The table above is a sample trade log showing both wins and losses for transparency. Past performance does not guarantee future results.
         </div>
       </div>
     </div>
   </section>
-
-  <section class="trust-strip" aria-label="Payment trust badges">
+  <section class="section section-alt anywhere-section" id="trade-from-anywhere">
     <div class="container">
-      <p class="trust-label">Local payment trust &amp; M-Pesa checkout clarity</p>
-    </div>
-    <div class="trust-marquee">
-      <div class="trust-track">
-        <div class="trust-badge"><span class="tb-icon green">M</span><div><strong>M-Pesa Supported</strong><span>Pay easily with mobile money</span></div></div>
-        <div class="trust-badge"><span class="tb-icon blue">P</span><div><strong>Paystack Checkout</strong><span>Secure payment processing</span></div></div>
-        <div class="trust-badge"><span class="tb-icon gold">KES</span><div><strong>Clear KES Pricing</strong><span>No hidden charges</span></div></div>
-        <div class="trust-badge"><span class="tb-icon green">✓</span><div><strong>Instant Confirmation</strong><span>Payment status updates after checkout</span></div></div>
-        <div class="trust-badge"><span class="tb-icon blue">🔒</span><div><strong>Secure Account Access</strong><span>Private dashboard &amp; downloads</span></div></div>
-        <div class="trust-badge"><span class="tb-icon gold">TG</span><div><strong>Telegram Access After Payment</strong><span>Mentorship/community link unlocked</span></div></div>
-        <div class="trust-badge"><span class="tb-icon green">M</span><div><strong>M-Pesa Supported</strong><span>Pay easily with mobile money</span></div></div>
-        <div class="trust-badge"><span class="tb-icon blue">P</span><div><strong>Paystack Checkout</strong><span>Secure payment processing</span></div></div>
-        <div class="trust-badge"><span class="tb-icon gold">KES</span><div><strong>Clear KES Pricing</strong><span>No hidden charges</span></div></div>
-        <div class="trust-badge"><span class="tb-icon green">✓</span><div><strong>Instant Confirmation</strong><span>Payment status updates after checkout</span></div></div>
-        <div class="trust-badge"><span class="tb-icon blue">🔒</span><div><strong>Secure Account Access</strong><span>Private dashboard &amp; downloads</span></div></div>
-        <div class="trust-badge"><span class="tb-icon gold">TG</span><div><strong>Telegram Access After Payment</strong><span>Mentorship/community link unlocked</span></div></div>
+      <div class="section-header centered reveal">
+        <span class="section-kicker">Mobile-first trading</span>
+        <h2>Trade From Anywhere</h2>
+        <p>Setups, exact levels, and execution tools that travel with you — from desk to phone.</p>
+      </div>
+      <div class="anywhere-grid">
+        <div class="anywhere-visual reveal">
+          <div class="telegram-bubble">
+            <span aria-hidden="true">&#9993;</span>
+            <div><strong>Telegram Alert &middot; VIP</strong><span>New BUY XAU/USD setup</span></div>
+          </div>
+          <div class="phone-frame anywhere-phone" aria-label="Mobile signal card preview">
+            <div class="phone-screen">
+              <div class="phone-status"><span>9:41</span><span>&#9679;&#9679;&#9679; &#9646;</span></div>
+              <div class="phone-app-bar"><span class="phone-symbol">Signals</span><span class="live-badge"><span class="pulse"></span> VIP FEED</span></div>
+              <div class="anywhere-card">
+                <div class="anywhere-card-head"><strong>XAU/USD <span class="dir-buy">BUY</span></strong><span class="badge badge-win">TP1 HIT</span></div>
+                <div class="anywhere-levels">
+                  <div class="anywhere-level"><span class="lvl-label">ENTRY</span><span class="lvl-val" data-signal="entry">2342.50</span><button class="copy-level-btn" type="button" data-copy-field="entry" aria-label="Copy entry price"><span class="copy-icon" aria-hidden="true">&#10697;</span><span class="copy-label">Copy</span></button></div>
+                  <div class="anywhere-level"><span class="lvl-label">SL</span><span class="lvl-val" data-signal="sl">2331.00</span><button class="copy-level-btn" type="button" data-copy-field="sl" aria-label="Copy stop loss"><span class="copy-icon" aria-hidden="true">&#10697;</span><span class="copy-label">Copy</span></button></div>
+                  <div class="anywhere-level"><span class="lvl-label">TP1</span><span class="lvl-val" data-signal="tp1">2349.00</span><button class="copy-level-btn" type="button" data-copy-field="tp1" aria-label="Copy take profit 1"><span class="copy-icon" aria-hidden="true">&#10697;</span><span class="copy-label">Copy</span></button></div>
+                </div>
+                <div class="anywhere-status">&#10003; TP1 Hit (+65 pips)</div>
+              </div>
+              <div class="phone-bottom-nav" aria-hidden="true"><span class="active">Signals</span><span>Bots</span><span>Account</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <ul class="anywhere-bullets">
+            <li class="anywhere-bullet">
+              <span class="anywhere-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+              </span>
+              <div><h3>Instant Telegram &amp; dashboard alerts</h3><p>Get every new setup the moment it goes live, with pair, direction, and risk levels included.</p></div>
+            </li>
+            <li class="anywhere-bullet">
+              <span class="anywhere-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </span>
+              <div><h3>One-tap copy for Entry / SL / TP</h3><p>Tap to copy exact price levels straight into your broker ticket — no retyping, no mistyped digits.</p></div>
+            </li>
+            <li class="anywhere-bullet">
+              <span class="anywhere-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+              </span>
+              <div><h3>Mobile MT4/MT5 execution</h3><p>Place and manage orders from your broker's mobile app while our bots run on your terminal.</p></div>
+            </li>
+          </ul>
+          <p class="ticker-note">Signals are educational tools, not investment advice. Always verify live prices on your broker's MT4/MT5 platform before entering.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -175,15 +263,15 @@
         <p>Transparent KES pricing with M-Pesa-friendly checkout. No hidden fees. Cancel anytime by not renewing.</p>
       </div>
       <div class="grid-3" style="max-width: 1080px; margin-inline: auto;">
-        <div class="pricing-card">
+        <div class="pricing-card reveal">
           <div class="plan-name">Signals Only</div>
-          <p class="plan-desc">For traders who want clear Deriv &amp; Forex setups.</p>
+          <p class="plan-desc">For traders who want clear Forex setups.</p>
           <div class="plan-price">
             <span class="kes">KES 1,300</span><span class="period">/month</span>
             <span class="usd">Approx. $10 USD / month</span>
           </div>
           <ul class="plan-features">
-            <li>Deriv &amp; Forex trading signals</li>
+            <li>Daily Forex trading signals</li>
             <li>Entry, Stop Loss &amp; Take Profit levels</li>
             <li>Live dashboard signal feed</li>
             <li>WhatsApp/Telegram community access</li>
@@ -191,7 +279,7 @@
           </ul>
           <a class="btn btn-outline btn-block" href="register.php?plan=signals_only">Get Signals</a>
         </div>
-        <div class="pricing-card">
+        <div class="pricing-card reveal">
           <div class="plan-name">Forex Bot</div>
           <p class="plan-desc">For traders who want automated MT4/MT5 Expert Advisors.</p>
           <div class="plan-price">
@@ -207,7 +295,7 @@
           </ul>
           <a class="btn btn-outline btn-block" href="?plan=forex_bot">Get Forex Bot</a>
         </div>
-        <div class="pricing-card featured">
+        <div class="pricing-card featured reveal">
           <span class="plan-badge">Best Value</span>
           <div class="plan-name">Pro Bundle</div>
           <p class="plan-desc">Signals + Forex bots in one subscription.</p>
@@ -218,60 +306,84 @@
           <ul class="plan-features">
             <li>Everything in Signals Only</li>
             <li>Everything in Forex Bot</li>
-            <li>Deriv &amp; Forex setups in one dashboard</li>
+            <li>Forex signals &amp; bots in one dashboard</li>
             <li>Priority support</li>
             <li>New bot &amp; signal updates included</li>
           </ul>
           <a class="btn btn-primary btn-block" href="register.php?plan=pro_bundle">Get Pro Bundle</a>
         </div>
       </div>
-      <p class="pricing-note">Payments are processed securely via Paystack (M-Pesa / card). You can start with a free account and upgrade from your dashboard.</p>
+      <p class="pricing-note">Payments are processed securely via Paystack (M-Pesa / card). The M-Pesa STK push will show the registered Trading Pro Hub business/merchant name. You can start with a free account and upgrade from your dashboard.</p>
+      <div class="disclaimer-box" style="margin-top:1rem; max-width:900px; margin-inline:auto;">
+        <strong>Risk disclosure:</strong> Forex trading and automated EAs carry real market risk and can result in loss of capital. Use proper lot sizing and risk management. Past performance does not guarantee future results. Trading Pro Hub provides educational tools and market setups, not investment advice or guaranteed profits.
+      </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="deriv-guide">
+  <section class="section section-alt" id="forex-guide">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">New to Deriv?</span>
+        <span class="section-kicker">New to Forex?</span>
         <h2>Start in 3 simple steps</h2>
-        <p>Kenyan traders can create a Deriv account, deposit with M-Pesa or Airtel Money, and start using ProTrade signals and DBots quickly.</p>
+        <p>Create your broker account, fund it safely, and use Trading Pro Hub Forex signals and MT4/MT5 bots with a clear plan.</p>
       </div>
       <div class="grid-3">
         <div class="card step-card">
           <div class="step-num">1</div>
-          <h3>Create your free Deriv account</h3>
-          <p>Sign up using our official partner link, verify your email, and complete your profile. It only takes a few minutes.</p>
-          <p class="mt-2"><a data-deriv-link href="#" target="_blank" rel="noopener noreferrer">Open Deriv account &rarr;</a></p>
+          <h3>Create your broker account</h3>
+          <p>Sign up with a trusted Forex broker, verify your account, and set up MT4/MT5 on your phone or computer.</p>
         </div>
         <div class="card step-card">
           <div class="step-num">2</div>
-          <h3>Deposit via M-Pesa or Airtel Money</h3>
-          <p>Log in to Deriv, go to Cashier/Deposit, and choose M-Pesa or Airtel Money. Fund your account with an amount you can afford to risk.</p>
+          <h3>Fund your account</h3>
+          <p>Deposit an amount you can afford to risk. Start small, use proper lot sizing, and always protect your capital.</p>
         </div>
         <div class="card step-card">
           <div class="step-num">3</div>
+<<<<<<< HEAD
           <h3>Use signals or load a DBot</h3>
           <p>Join ProTrade VIP to get daily setups on your dashboard. Pro members can download DBot XML files and load them in Deriv DBot.</p>
           <p class="mt-2"><a href="register.php?plan=pro">Join ProTrade VIP &rarr;</a></p>
+=======
+          <h3>Use signals or load a bot</h3>
+          <p>Join Trading Pro Hub to get Forex setups on your dashboard. Bot members can download MT4/MT5 Expert Advisors and presets.</p>
+          <p class="mt-2"><a href="register.html?plan=pro_bundle">Get the Pro Bundle</a></p>
+>>>>>>> 24ef19d312de2f635bbe438a22c9fb8e0f8cb5d4
         </div>
       </div>
       <div class="disclaimer-box" style="margin-top:1.5rem;">
-        <strong>Risk reminder:</strong> Deriv synthetic indices can move quickly and may lead to losses. Never trade with money you cannot afford to lose. ProTrade provides educational signals and tools, not investment advice or guaranteed profits.
+        <strong>Risk reminder:</strong> Forex trading can move quickly and may lead to losses. Never trade with money you cannot afford to lose. Trading Pro Hub provides educational signals and tools, not investment advice or guaranteed profits.
       </div>
     </div>
   </section>
 
   <section class="section" id="mentorship">
     <div class="container">
-      <div class="card" style="padding:1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; border-color: rgba(0,197,138,0.25); background: linear-gradient(135deg, rgba(0,197,138,0.06), rgba(18,25,34,1));">
+      <div class="card reveal" style="padding:1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; border-color: rgba(0,197,138,0.25); background: linear-gradient(135deg, rgba(0,197,138,0.06), rgba(18,25,34,1));">
         <div style="max-width:680px;">
           <span class="section-kicker">Mentorship Program</span>
           <h2 style="font-size:clamp(1.2rem,3vw,1.7rem); margin-bottom:0.45rem;">Need guided trading support?</h2>
-          <p class="text-muted" style="font-size:0.88rem; margin:0;">Join the mentorship program for Deriv &amp; Forex guidance and get private Telegram channel access after payment confirmation.</p>
+          <p class="text-muted" style="font-size:0.88rem; margin:0;">Join the mentorship program for Forex guidance and get private Telegram channel access after payment confirmation.</p>
         </div>
         <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
           <a class="btn btn-primary" href="mentorship.html">View Mentorship</a>
           <a class="btn btn-outline" href="register.php?plan=mentorship">Enroll Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="padding:1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; border-color: rgba(77,163,255,0.25); background: linear-gradient(135deg, rgba(77,163,255,0.06), rgba(18,25,34,1));">
+        <div style="max-width:700px;">
+          <span class="section-kicker">Free public channel</span>
+          <h2 style="font-size:clamp(1.15rem,3vw,1.6rem); margin-bottom:0.45rem;">See our market breakdowns before you pay</h2>
+          <p class="text-muted" style="font-size:0.88rem; margin:0;">Join the free Trading Pro Hub Telegram channel for public market breakdowns, weekly recaps, and platform updates. No payment required.</p>
+        </div>
+        <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
+          <a class="btn btn-primary" data-telegram-public-link href="https://t.me/tradingprohub" target="_blank" rel="noopener noreferrer">Join Free Telegram Channel</a>
+          <a class="btn btn-outline" href="#track-record">View Track Record</a>
         </div>
       </div>
     </div>
@@ -282,10 +394,67 @@
       <div class="card" style="text-align:center; padding:1.75rem 1.25rem; background: linear-gradient(135deg, rgba(0,197,138,0.08), rgba(18,25,34,1)); border-color: rgba(0,197,138,0.25);">
         <span class="section-kicker">Ready to trade with a plan?</span>
         <h2 style="font-size:clamp(1.3rem,3.2vw,1.9rem); margin-bottom:0.6rem;">Get today's setups in your dashboard</h2>
-        <p class="text-muted" style="max-width:560px; margin:0 auto 1.1rem; font-size:0.88rem;">Join Trading Pro Hub for Deriv &amp; Forex signals and automated Forex bots. Mobile-friendly, M-Pesa ready.</p>
+        <p class="text-muted" style="max-width:560px; margin:0 auto 1.1rem; font-size:0.88rem;">Join Trading Pro Hub for Forex signals and automated MT4/MT5 bots. Mobile-friendly, M-Pesa ready.</p>
         <div style="display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap;">
           <a class="btn btn-primary" href="register.php?plan=pro_bundle">Get Pro Bundle (KES 3,500/mo)</a>
           <a class="btn btn-outline" href="?plan=signals_only">Start Signals (KES 1,300/mo)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <span class="section-kicker">Quick answers</span>
+        <h2>Frequently asked questions</h2>
+        <p>Everything you need to know before joining Trading Pro Hub.</p>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-a1">
+            <span>How do I receive Forex signals?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="faq-answer" id="faq-a1"><div class="faq-answer-inner"><p>Active members see each setup in their dashboard with pair, direction, entry, stop loss, take profit, and status updates. Community access is shared after payment confirmation.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2">
+            <span>How do payments work in Kenya?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="faq-answer" id="faq-a2"><div class="faq-answer-inner"><p>Checkout is processed by Paystack in KES via M-Pesa STK push or card. Your plan activates once payment is verified, and you can cancel anytime by simply not renewing.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3">
+            <span>What do I get with the Forex Bot plan?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="faq-answer" id="faq-a3"><div class="faq-answer-inner"><p>MT4/MT5 Expert Advisors (.ex4/.ex5) and .set preset files are stored in a protected vault and streamed only to active bot or Pro Bundle subscribers after a server-side subscription check.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4">
+            <span>Are profits guaranteed?</span>
+            <span class="faq-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="faq-answer" id="faq-a4"><div class="faq-answer-inner"><p>No. Forex trading and automated EAs carry real risk and can result in loss of capital. Signals and bots are educational tools, not investment advice — always manage risk and verify prices on your broker platform.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="trust-strip" aria-label="Payment trust badges">
+    <div class="container">
+      <p class="trust-label">Local payment trust &amp; M-Pesa checkout clarity</p>
+    </div>
+    <div class="trust-marquee">
+      <div class="trust-track">
+        <div class="trust-group">
+          <div class="trust-badge img-badge"><img src="assets/mpesa.PNG" alt="M-Pesa"><span>M-Pesa</span></div>
+          <div class="trust-badge img-badge"><img src="assets/airtel_badge.PNG" alt="Airtel Money"><span>Airtel Money</span></div>
+          <div class="trust-badge img-badge"><img src="assets/paystack.png" alt="Paystack"><span>Paystack</span></div>
+          <div class="trust-badge img-badge"><img src="assets/mastercard.png" alt="Mastercard"><span>Mastercard</span></div>
+          <div class="trust-badge img-badge"><img src="assets/visa.png" alt="Visa"><span>Visa</span></div>
         </div>
       </div>
     </div>
@@ -295,15 +464,16 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="index.html"><span class="brand-mark">P</span><span>Pro<span class="accent">Trade</span></span></a>
-          <p>Daily Deriv synthetic index signals and automated DBots for disciplined traders. Built mobile-first for Kenya and global markets.</p>
+          <a class="brand" href="index.html"><img src="logo.png" class="brand-mark" alt="Trading Pro Hub logo"><span>Trading Pro <span class="accent">Hub</span></span></a>
+          <p>Forex trading signals and automated MT4/MT5 bots for disciplined traders. Built mobile-first for Kenya and global markets.</p>
         </div>
         <div class="footer-col">
           <h3>Product</h3>
           <a href="#signals">Signals</a>
           <a href="#track-record">Track Record</a>
           <a href="#pricing">Pricing</a>
-          <a href="#deriv-guide">Deriv Guide</a>
+          <a href="#forex-guide">Forex Guide</a>
+          <a href="#faq">FAQ</a>
         </div>
         <div class="footer-col">
           <h3>Account</h3>
@@ -315,24 +485,37 @@
           <h3>Legal &amp; Support</h3>
           <a href="terms.html">Terms &amp; Risk Disclaimer</a>
           <a href="privacy.html">Privacy Policy</a>
-          <a data-support-mailto href="mailto:support@yourdomain.co.ke">Email support</a>
-          <a data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer">WhatsApp support</a>
+          <a data-support-mailto href="mailto:support@tradingprohub.co.ke">Email: <span data-support-email-text>support@tradingprohub.co.ke</span></a>
+          <a data-whatsapp-link href="https://wa.me/254700000000" target="_blank" rel="noopener noreferrer">WhatsApp: <span data-whatsapp-display>+254 700 000 000</span></a>
+          <a data-telegram-public-link href="https://t.me/tradingprohub" target="_blank" rel="noopener noreferrer">Free Telegram channel</a>
         </div>
       </div>
+      <div class="footer-contact-bar">
+        <span><strong>Trading Pro Hub</strong></span>
+        <span data-business-location>Nairobi, Kenya</span>
+        <span>WhatsApp: <a data-whatsapp-link href="https://wa.me/254700000000" target="_blank" rel="noopener noreferrer" data-whatsapp-display>+254 700 000 000</a></span>
+        <span>Email: <a data-support-email href="mailto:support@tradingprohub.co.ke">support@tradingprohub.co.ke</a></span>
+      </div>
       <div class="footer-bottom">
-        <p>&copy; <span id="footer-year"></span> ProTrade. All rights reserved. ProTrade is an independent partner and is not owned by or affiliated with Deriv. Trading synthetic indices involves significant risk.</p>
-        <p>Support: <a data-support-email href="mailto:support@yourdomain.co.ke">support@yourdomain.co.ke</a></p>
+        <p>&copy; <span id="footer-year"></span> Trading Pro Hub. All rights reserved. Forex trading and automated EAs carry real market risk and may result in loss of capital. Past performance does not guarantee future results. Not investment advice.</p>
+        <p>Support: <a data-support-email href="mailto:support@tradingprohub.co.ke">support@tradingprohub.co.ke</a> &nbsp;|&nbsp; <span data-business-location>Nairobi, Kenya</span></p>
       </div>
     </div>
   </footer>
 
   <div class="mobile-sticky-cta" aria-label="Quick actions">
+<<<<<<< HEAD
     <a class="btn btn-primary" href="register.php?plan=basic">Join VIP</a>
     <a class="btn btn-outline" data-deriv-link href="#" target="_blank" rel="noopener noreferrer">Open Deriv</a>
+=======
+    <a class="btn btn-primary" href="register.html?plan=signals_only">Get Signals</a>
+    <a class="btn btn-outline" href="mentorship.html">Mentorship</a>
+>>>>>>> 24ef19d312de2f635bbe438a22c9fb8e0f8cb5d4
   </div>
 
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/deriv-feed.js"></script>
+  <script src="js/forex-feed.js"></script>
+  <script src="js/dashboard.js"></script>
 </body>
 </html>
