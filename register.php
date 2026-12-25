@@ -1,3 +1,9 @@
+<?php
+
+require_once __DIR__ . '/config/csrf.php';
+
+$csrfToken = generateCsrfToken();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +49,13 @@
         <div id="register-message" class="form-message" role="alert" aria-live="polite"></div>
 
         <!-- Frontend form: backend teammate connects action to PHP/MySQL registration -->
-        <form id="register-form" action="backend/auth/register.php" method="POST" novalidate>
+      <form id="register-form"
+      action="backend/auth/register.php"
+      method="POST" novalidate>
+      <input
+    type="hidden"
+    name="csrf_token"
+    value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
           <div class="form-group">
             <label for="fullName">Full name</label>
             <input type="text" id="fullName" name="full_name" autocomplete="name" placeholder="Your full name" required>
@@ -52,6 +64,12 @@
             <label for="email">Email address</label>
             <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
+          <div class="form-group">
+    <label for="phone">Phone number</label>
+    <input type="tel" id="phone" name="phone"
+           autocomplete="tel"
+           placeholder="e.g. 0712345678" required>
+</div>
           <div class="form-group">
             <label for="plan">Preferred plan</label>
             <select id="plan" name="plan" style="width:100%; padding:0.85rem 0.95rem; background:#0d131a; border:1px solid #2a3a4d; border-radius:10px; color:var(--text);">
@@ -69,8 +87,15 @@
             <label for="confirmPassword">Confirm password</label>
             <input type="password" id="confirmPassword" name="confirm_password" autocomplete="new-password" placeholder="Re-enter password" required>
           </div>
-          <button type="submit" class="btn btn-primary btn-block" id="register-btn">Create account</button>
+          <button type="submit"
+        class="btn btn-primary btn-block"
+        id="register-btn">
+    Create account
+</button>
+
         </form>
+        <input type="hidden" name="csrf_token"
+       value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
         <p class="auth-footer">
           Already have an account? <a href="login.html">Log in</a>

@@ -1,28 +1,118 @@
+
 <?php
 
-declare(strict_types=1);
+session_start();
 
-require_once __DIR__ . '/_auth.php';
+require_once __DIR__ . '/../../config/db.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !verifyCsrf()) {
-    http_response_code(403);
-    exit('Invalid logout request.');
+// Accept POST requests only
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: ../../register.php');
+    exit;
 }
 
-$_SESSION = [];
+// Collect form data
+$fullName = trim($_POST['full_name'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$phone = trim($_POST['phone'] ?? '');
+$planCode = trim($_POST['plan'] ?? '');
+$password = $_POST['password'] ?? '';
+$confirmPassword = $_POST['confirm_password'] ?? '';
 
-if (ini_get('session.use_cookies')) {
-    $params = session_get_cookie_params();
-    setcookie(
-        session_name(),
-        '',
-        time() - 42000,
-        $params['path'],
-        $params['domain'],
-        $params['secure'],
-        $params['httponly']
+// Validate required fields
+if (
+    $fullName === '' ||
+    $email === '' ||
+    $phone === '' ||
+    $planCode === '' ||
+    $password === '' ||
+    $confirmPassword === ''
+) {
+    header('Location: ../../register.php?error=missing_fields');
+    exit;
+}
+
+// Validate email
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    header('Location: ../../register.php?error=invalid_email');
+    exit;
+}
+
+// Validate password
+if (strlen($password) < 6) {
+    header('Location: ../../register.php?error=weak_password');
+    exit;
+}
+
+if ($password !== $confirmPassword) {
+    header('Location: ../../register.php?error=password_mismatch');
+    exit;
+}
+
+try {
+
+    // Check whether email already exists
+    $checkEmail = $pdo->prepare(
+        "SELECT user_id FROM users WHERE email = ? LIMIT 1"
     );
-}
 
-session_destroy();
-authRedirect('/Trading-pro-hub/login.html');
+    $checkEmail->execute([$email]);
+
+    if ($checkEmail->fetch()) {
+        header('Location: ../../register.php?error=email_exists');
+        exit;
+    }
+
+    // Confirm that the selected plan exists
+    $checkPlan = $pdo->prepare(
+        "SELECT plan_id
+         FROM subscription_plan
+         WHERE plan_code = ?
+         LIMIT 1"
+    );
+
+    $checkPlan->execute([$planCode]);
+
+    $plan = $checkPlan->fetch();
+
+    if (!$plan) {
+        header('Location: ../../register.php?error=invalid_plan');
+        exit;
+    }
+
+    // Securely hash the password
+    $hashedPassword = password_hash(
+        $password,
+        PASSWORD_DEFAULT
+    );
+
+    // Create the user account
+    $sql = "INSERT INTO users
+            (full_name, email, phone, password, role, status)
+            VALUES (?, ?, ?, ?, ?, ?)";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute([
+        $fullName,
+        $email,
+        $phone,
+        $hashedPassword,
+        'member',
+        'active'
+    ]);
+
+    // Remember the selected plan for the next stage
+    $_SESSION['selected_plan_id'] = $plan['plan_id'];
+
+    // Registration successful
+    header('Location: ../../login.html?registered=1');
+    exit;
+
+} catch (PDOException $e) {
+
+    error_log("Registration error: " . $e->getMessage());
+
+    header('Location: ../../register.php?error=registration_failed');
+    exit;
+}

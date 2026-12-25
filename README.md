@@ -16,7 +16,7 @@ A mobile-first membership web platform for Deriv & Forex trading signals and aut
 trading-pro-hub/
 ├── index.html                  # Landing page (frontend)
 ├── login.html                  # Login page (frontend)
-├── register.html               # Registration page (frontend)
+├── register.php              # Registration page (frontend)
 ├── dashboard.html              # Member dashboard (frontend)
 ├── terms.html                  # Terms / risk / refund policy
 ├── privacy.html                # Privacy policy

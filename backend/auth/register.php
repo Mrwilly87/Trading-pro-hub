@@ -1,15 +1,21 @@
 <?php
 
-declare(strict_types=1);
-
 require_once __DIR__ . '/_auth.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    authRedirect('/Trading-pro-hub/register.html');
+    authRedirect('register.php');
 }
 
 if (!verifyCsrf()) {
-    authRedirect('/Trading-pro-hub/register.html', ['error' => 'csrf']);
+    http_response_code(403);
+    exit('Invalid security token. Please refresh the registration page.');
+}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    authRedirect('/Trading-pro-hub/register.php');
+}
+
+if (!verifyCsrf()) {
+    authRedirect('/Trading-pro-hub/register.php', ['error' => 'csrf']);
 }
 
 $fullName = trim((string) ($_POST['full_name'] ?? ''));
@@ -19,26 +25,26 @@ $password = (string) ($_POST['password'] ?? '');
 $confirmPassword = (string) ($_POST['confirm_password'] ?? '');
 
 if ($fullName === '' || $email === '' || $password === '') {
-    authRedirect('/Trading-pro-hub/register.html', ['error' => 'required']);
+    authRedirect('/Trading-pro-hub/register.php', ['error' => 'required']);
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    authRedirect('/Trading-pro-hub/register.html', ['error' => 'email']);
+    authRedirect('/Trading-pro-hub/register.php', ['error' => 'email']);
 }
 
 if (strlen($password) < 8) {
-    authRedirect('/Trading-pro-hub/register.html', ['error' => 'password_short']);
+    authRedirect('/Trading-pro-hub/register.php', ['error' => 'password_short']);
 }
 
 if (!hash_equals($password, $confirmPassword)) {
-    authRedirect('/Trading-pro-hub/register.html', ['error' => 'password_mismatch']);
+    authRedirect('/Trading-pro-hub/register.php', ['error' => 'password_mismatch']);
 }
 
 try {
     $existing = $pdo->prepare('SELECT user_id FROM users WHERE email = :email LIMIT 1');
     $existing->execute(['email' => $email]);
     if ($existing->fetch()) {
-        authRedirect('/Trading-pro-hub/register.html', ['error' => 'email_exists']);
+        authRedirect('/Trading-pro-hub/register.php', ['error' => 'email_exists']);
     }
 
     $statement = $pdo->prepare(
@@ -63,7 +69,7 @@ try {
     ]);
 } catch (PDOException $exception) {
     error_log($exception->getMessage());
-    authRedirect('/Trading-pro-hub/register.html', ['error' => 'server']);
+    authRedirect('/Trading-pro-hub/register.php', ['error' => 'server']);
 }
 
 authRedirect('/Trading-pro-hub/dashboard.html');
