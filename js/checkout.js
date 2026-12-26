@@ -43,8 +43,7 @@
   }
 
   function redirectToLogin(product, amount) {
-    var url = new URL('login.php', window.location.href);
-    url.searchParams.set('register', '1');
+    var url = new URL('login.html', window.location.href);
     url.searchParams.set('plan', product || '');
     url.searchParams.set('amount', amount || '');
     window.location.href = url.toString();
@@ -53,47 +52,28 @@
   function startCheckout(opts) {
     var product = opts.product;
     var amount = opts.amount;
-    var email = getUserEmail();
 
-    // If we don't know the user yet, send them to register/login and preserve plan.
-    if (!email) {
-      redirectToLogin(product, amount);
-      return;
-    }
-
-    // Paystack Inline integration point.
-    if (window.PaystackPop && typeof window.PaystackPop.setup === 'function' && PAYSTACK_PUBLIC_KEY.indexOf('REPLACE_ME') === -1) {
-      var handler = window.PaystackPop.setup({
-        key: PAYSTACK_PUBLIC_KEY,
-        email: email,
-        amount: toKobo(amount),
-        currency: CURRENCY,
-        ref: 'TPH_' + product + '_' + Date.now(),
-        metadata: {
-          custom_fields: [
-            { display_name: 'Product', variable_name: 'product_code', value: product },
-            { display_name: 'Full Name', variable_name: 'full_name', value: getUserName() },
-            { display_name: 'Phone', variable_name: 'phone', value: getUserPhone() }
-          ]
-        },
-        callback: function (response) {
-          // Member 3: optionally verify on backend before redirect.
-          window.location.href = 'dashboard.php?payment=success&ref=' + encodeURIComponent(response.reference);
-        },
-        onClose: function () {
-          // User closed modal; no-op.
+    fetch('backend/payments/initialize_paystack.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      credentials: 'same-origin',
+      body: new URLSearchParams({ plan: product })
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (response.status === 401) {
+          redirectToLogin(product, amount);
+          return null;
         }
+        if (!response.ok || !data.authorization_url) {
+          throw new Error(data.message || 'Unable to start checkout.');
+        }
+        return data.authorization_url;
       });
-      handler.openIframe();
-      return;
-    }
-
-    // Fallback (frontend-only / not wired yet): guide the user.
-    // Member 3 can replace this with a real checkout modal.
-    var msg = 'Checkout is being connected.\n\nPlan: ' + product + '\nAmount: KES ' + amount + '\n\nPlease log in or create an account to continue.';
-    if (window.confirm(msg + '\n\nGo to account page now?')) {
-      redirectToLogin(product, amount);
-    }
+    }).then(function (authorizationUrl) {
+      if (authorizationUrl) window.location.href = authorizationUrl;
+    }).catch(function (error) {
+      window.alert(error.message || 'Unable to start checkout.');
+    });
   }
 
   function onCheckoutClick(e) {

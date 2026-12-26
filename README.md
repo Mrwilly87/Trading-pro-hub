@@ -14,53 +14,50 @@ A mobile-first membership web platform for Forex trading signals and automated F
 
 ```text
 trading-pro-hub/
-â”œâ”€â”€ index.html                  # Landing page (frontend)
-â”œâ”€â”€ login.html                  # Login page (frontend)
-â”œâ”€â”€ register.html               # Registration page (frontend)
-â”œâ”€â”€ dashboard.html              # Member dashboard (frontend)
-â”œâ”€â”€ terms.html                  # Terms / risk / refund policy
-â”œâ”€â”€ privacy.html                # Privacy policy
-â”œâ”€â”€ style.css                   # Main frontend styles
-â”œâ”€â”€ css/
-â”‚   â””â”€â”€ style.css               # Additional/legacy stylesheet
-â”œâ”€â”€ js/
-â”‚   â”œâ”€â”€ config.js               # Frontend config (domain, links, plans)
-â”‚   â”œâ”€â”€ main.js                 # Shared UI behavior (nav, footer, links)
-â”‚   â”œâ”€â”€ auth.js                 # Frontend auth form validation
-â”‚   â”œâ”€â”€ dashboard.js            # Dashboard frontend UI behavior
-â”‚   â”œâ”€â”€ deriv-feed.js           # Live Deriv synthetic prices (WebSocket)
-â”‚   â”œâ”€â”€ forex-feed.js           # Forex ticker/feed (frontend placeholder)
-â”‚   â””â”€â”€ checkout.js             # Paystack checkout frontend hook
-â”œâ”€â”€ config/
-â”‚   â”œâ”€â”€ db.example.php          # DB config template (copy to db.php locally)
-â”‚   â”œâ”€â”€ paystack.example.php    # Paystack config template (copy to paystack.php locally)
-â”‚   â””â”€â”€ twelvedata.example.php  # Twelve Data API key template (copy to twelvedata.php locally)
-â”œâ”€â”€ backend/                    # Backend : PHP endpoints (placeholders)
-â”‚   â”œâ”€â”€ auth/
-â”‚   â”‚   â”œâ”€â”€ login.php
-â”‚   â”‚   â”œâ”€â”€ register.php
-â”‚   â”‚   â”œâ”€â”€ logout.php
-â”‚   â”‚   â””â”€â”€ session_check.php
-â”‚   â”œâ”€â”€ signals/
-â”‚   â”‚   â””â”€â”€ get_signals.php
-â”‚   â”œâ”€â”€ bots/
-â”‚   â”‚   â”œâ”€â”€ get_bots.php
-â”‚   â”‚   â””â”€â”€ download_bot.php
-â”‚   â”œâ”€â”€ payments/
-â”‚   â”‚   â”œâ”€â”€ verify_paystack.php
-â”‚   â”‚   â””â”€â”€ webhook.php
-â”‚   â”œâ”€â”€ admin/
-â”‚   │   â”œâ”€â”€ add_signal.php
-â”‚   │   â”œâ”€â”€ upload_bot.php
-â”‚   │   â””â”€â”€ manage_users.php
-â”‚   â””â”€â”€ market/
-â”‚       â””â”€â”€ forex_quotes.php     # Twelve Data live Forex quotes proxy (cached)
-â”œâ”€â”€ database/
-â”‚   â”œâ”€â”€ schema.sql              # MySQL schema (backend)
-â”‚   â””â”€â”€ seed.sql                # Optional seed/test data
-â”œâ”€â”€ private_bots/
-â”‚   â””â”€â”€ .htaccess               # Blocks direct URL access to bot files
-â””â”€â”€ .gitignore
+├── index.html                  # Landing page (frontend)
+├── login.html                  # Login page (frontend)
+├── register.php              # Registration page (frontend)
+├── dashboard.html              # Member dashboard (frontend)
+├── terms.html                  # Terms / risk / refund policy
+├── privacy.html                # Privacy policy
+├── style.css                   # Main frontend styles
+├── css/
+│   └── style.css               # Additional/legacy stylesheet
+├── js/
+│   ├── config.js               # Frontend config (domain, links, plans)
+│   ├── main.js                 # Shared UI behavior (nav, footer, links)
+│   ├── auth.js                 # Frontend auth form validation
+│   ├── dashboard.js            # Dashboard frontend UI behavior
+│   ├── deriv-feed.js           # Live Deriv synthetic prices (WebSocket)
+│   ├── forex-feed.js           # Forex ticker/feed (frontend placeholder)
+│   └── checkout.js             # Paystack checkout frontend hook
+├── config/
+│   ├── db.example.php          # DB config template (copy to db.php locally)
+│   └── paystack.example.php    # Paystack config template (copy to paystack.php locally)
+├── backend/                    # Backend : PHP endpoints (placeholders)
+│   ├── auth/
+│   │   ├── login.php
+│   │   ├── register.php
+│   │   ├── logout.php
+│   │   └── session_check.php
+│   ├── signals/
+│   │   └── get_signals.php
+│   ├── bots/
+│   │   ├── get_bots.php
+│   │   └── download_bot.php
+│   ├── payments/
+│   │   ├── verify_paystack.php
+│   │   └── webhook.php
+│   └── admin/
+│       ├── add_signal.php
+│       ├── upload_bot.php
+│       └── manage_users.php
+├── database/
+│   ├── schema.sql              # MySQL schema (backend)
+│   └── seed.sql                # Optional seed/test data
+├── private_bots/
+│   └── .htaccess               # Blocks direct URL access to bot files
+└── .gitignore
 ```
 
 ## Key Features & Architecture

@@ -13,6 +13,10 @@ config/twelvedata.php
 backend/market/cache/*.json
 .env
 .env.*
+# Database credentials
+config/db.php
+test_connection.php
+config/paystack.php
 
 # Private paid assets (keep .htaccess)
 private_vault/*
