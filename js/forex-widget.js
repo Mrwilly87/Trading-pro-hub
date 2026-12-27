@@ -39,7 +39,8 @@
       colorTheme: 'light',
       locale: 'en'
     });
-
+    
+   
     widgetWrap.appendChild(script);
     container.innerHTML = '';
     container.appendChild(widgetWrap);
