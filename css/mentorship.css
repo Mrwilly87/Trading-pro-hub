@@ -12,6 +12,10 @@
   background:linear-gradient(135deg,rgba(18,25,34,.94),rgba(18,25,34,.78)),url("../assets/laptop.jpg") right center/cover no-repeat,var(--bg-elev);
   border-color:rgba(0,197,138,.3);
 }
+.mentorship-steps-card{
+  background:linear-gradient(135deg,rgba(18,25,34,.94),rgba(18,25,34,.82)),url("../assets/laptop.jpg") center center/cover no-repeat,var(--bg-elev);
+  border-color:rgba(0,197,138,.25);
+}
 
 /* Telegram picture inside the mentorship pricing card */
 .mentorship-card-img{

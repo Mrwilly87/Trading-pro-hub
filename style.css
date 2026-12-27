@@ -374,6 +374,10 @@ img,svg{display:block;max-width:100%}a{color:var(--primary);text-decoration:none
   background:linear-gradient(135deg,rgba(18,25,34,.94),rgba(18,25,34,.78)),url("../assets/laptop.jpg") right center/cover no-repeat,var(--bg-elev);
   border-color:rgba(0,197,138,.3);
 }
+.mentorship-steps-card{
+  background:linear-gradient(135deg,rgba(18,25,34,.94),rgba(18,25,34,.82)),url("../assets/laptop.jpg") center center/cover no-repeat,var(--bg-elev);
+  border-color:rgba(0,197,138,.25);
+}
 
 /* Telegram picture inside the mentorship pricing card */
 .mentorship-card-img{
@@ -388,27 +392,3 @@ img,svg{display:block;max-width:100%}a{color:var(--primary);text-decoration:none
   margin-bottom:1rem;
   display:block;
 }
-/* --- Hero live market simulation chart --- */
-.live-sim-wrap{padding:.85rem .85rem .7rem;background:linear-gradient(180deg,#0f1822,#0b1118)}
-.live-sim-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;margin-bottom:.6rem}
-.live-sim-symbol{display:block;font-size:.95rem;font-weight:800;color:var(--text)}
-.live-sim-name{display:block;font-size:.68rem;color:var(--text-muted);margin-top:.1rem}
-.live-sim-price-wrap{text-align:right}
-.live-sim-price{display:block;font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;color:#f3f7fb;transition:color .25s ease}
-.live-sim-price.up{color:#10b981}.live-sim-price.down{color:#ef4444}
-.live-sim-change{display:inline-block;margin-top:.15rem;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
-.live-sim-change.up{color:#10b981}.live-sim-change.down{color:#ef4444}
-.live-sim-chart{width:100%;height:260px;display:block;border-radius:8px;background:linear-gradient(180deg,rgba(16,185,129,.04),rgba(16,185,129,0) 45%),#0a121a;border:1px solid #182636}
-.live-sim-footer{display:flex;justify-content:space-between;gap:.75rem;margin-top:.55rem;font-size:.66rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.pulse-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;margin-right:.35rem;vertical-align:middle;box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:live-radar 2s infinite}
-/* --- Track record live simulation (sample replay) --- */
-.track-sim-bar{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:0 0 .85rem}
-.track-sim-note{font-size:.74rem;color:var(--text-muted)}
-.track-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;margin-right:.4rem;vertical-align:middle;box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:live-radar 2s infinite}
-.track-table tbody tr{transition:background-color .35s ease,opacity .35s ease}
-.track-table tbody tr.track-row-new{animation:trackRowIn .55s ease}
-.track-table tbody tr.track-row-active{background:rgba(16,185,129,.08)}
-.track-table tbody tr.track-row-active td:first-child{box-shadow:inset 3px 0 0 #10b981}
-.track-table tbody tr.track-row-loss.track-row-active{background:rgba(239,68,68,.06)}
-.track-table tbody tr.track-row-loss.track-row-active td:first-child{box-shadow:inset 3px 0 0 #ef4444}
-@keyframes trackRowIn{0%{opacity:0;transform:translateY(-8px);background:rgba(16,185,129,.18)}100%{opacity:1;transform:translateY(0);background:transparent}}

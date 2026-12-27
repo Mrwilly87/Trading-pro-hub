@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ProTrade frontend UI behavior.
  * Handles: mobile nav, footer year, smooth in-page anchors, support/affiliate link hydration.
  */
