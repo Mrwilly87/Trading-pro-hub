@@ -1,0 +1,8 @@
+/* PROTRADE - Legal pages styles */
+.legal-page{padding:2rem 0 3rem}.legal-card{background:var(--bg-elev);border:1px solid var(--line);border-radius:14px;padding:1.25rem;max-width:860px}
+@media(min-width:700px){.legal-card{padding:2rem}}.legal-card h1{font-size:1.7rem;margin-bottom:.3rem}
+.legal-meta{color:var(--text-muted);font-size:.8rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.legal-card h2{font-size:1.05rem;margin-top:1.4rem;margin-bottom:.5rem}.legal-card p,.legal-card li{color:#d2dce8;font-size:.86rem}.legal-card ul{margin-bottom:.9rem}.legal-card li{margin-bottom:.35rem}
+.callout{padding:.85rem .95rem;border-radius:10px;margin:.9rem 0;font-size:.84rem}
+.callout-warning{background:rgba(255,191,71,.07);border:1px solid rgba(255,191,71,.25);color:#ecdcae}
+.callout-info{background:rgba(77,163,255,.07);border:1px solid rgba(77,163,255,.25);color:#cfe4ff}

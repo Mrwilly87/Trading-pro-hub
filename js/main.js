@@ -102,50 +102,6 @@
     setTextAll('[data-business-location]', cfg.businessLocation);
   }
 
-  // Trust badges marquee: repeat complete 5-badge groups evenly for a seamless slow right-to-left loop
-  (function () {
-    var marquee = document.querySelector('.trust-marquee');
-    var track = marquee && marquee.querySelector('.trust-track');
-    var group = track && track.querySelector('.trust-group');
-    if (!marquee || !track || !group) return;
-
-    var sample = group.cloneNode(true);
-    sample.removeAttribute('aria-hidden');
-    if (!sample.children.length) return;
-
-    function build() {
-      // Measure one clean, complete group before rendering the loop
-      var probe = sample.cloneNode(true);
-      probe.style.visibility = 'hidden';
-      probe.style.position = 'absolute';
-      track.innerHTML = '';
-      track.appendChild(probe);
-      var singleWidth = probe.scrollWidth;
-      probe.remove();
-
-      // Even number of identical groups guarantees -50% is an exact whole number of groups
-      var groups = Math.max(2, Math.ceil((marquee.clientWidth * 2) / Math.max(singleWidth, 1)));
-      if (groups % 2 !== 0) groups += 1;
-
-      track.innerHTML = '';
-      for (var i = 0; i < groups; i++) {
-        var g = sample.cloneNode(true);
-        if (i > 0) g.setAttribute('aria-hidden', 'true');
-        track.appendChild(g);
-      }
-
-      // Keep the movement slow and steady (~26px/s) at any screen size
-      track.style.animationDuration = ((singleWidth * groups / 2) / 26).toFixed(1) + 's';
-    }
-
-    build();
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(build, 150);
-    });
-  })();
-
   // Cookie consent banner (Accept All / Essential Only)
   (function () {
     var key = 'protrade_cookie_consent';
@@ -217,3 +173,184 @@
     });
   })();
 })();
+  // Hero XAU/USD live market simulation (visual only)
+  (function () {
+    var canvas = document.getElementById('hero-sim-chart');
+    var priceEl = document.getElementById('hero-sim-price');
+    var changeEl = document.getElementById('hero-sim-change');
+    var timeEl = document.getElementById('hero-sim-time');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var points = [];
+    var maxPoints = 90;
+    var price = 2342.5;
+    var base = 2338.2;
+    var lastPrice = price;
+
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+    function fmtPrice(v) { return v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function fmtTime(d) {
+      return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0');
+    }
+
+    function seed() {
+      points = [];
+      var p = base;
+      for (var i = 0; i < maxPoints; i++) {
+        p += rand(-1.8, 1.9);
+        p = Math.max(base - 12, Math.min(base + 18, p));
+        points.push(p);
+      }
+      price = points[points.length - 1];
+      lastPrice = price;
+    }
+
+    function resize() {
+      var dpr = window.devicePixelRatio || 1;
+      var w = canvas.clientWidth || 600;
+      var h = canvas.clientHeight || 260;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function draw() {
+      var w = canvas.clientWidth || 600;
+      var h = canvas.clientHeight || 260;
+      ctx.clearRect(0, 0, w, h);
+
+      var pad = { t: 18, r: 52, b: 22, l: 8 };
+      var gw = w - pad.l - pad.r;
+      var gh = h - pad.t - pad.b;
+      var min = Math.min.apply(null, points);
+      var max = Math.max.apply(null, points);
+      var range = Math.max(4, max - min);
+      min -= range * 0.12;
+      max += range * 0.12;
+      range = max - min;
+
+      function xFor(i) { return pad.l + (i / (maxPoints - 1)) * gw; }
+      function yFor(v) { return pad.t + (1 - (v - min) / range) * gh; }
+
+      // grid
+      ctx.strokeStyle = '#1a2838';
+      ctx.lineWidth = 1;
+      ctx.fillStyle = '#7f93a8';
+      ctx.font = '11px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif';
+      ctx.textAlign = 'left';
+      for (var g = 0; g < 4; g++) {
+        var gv = min + (range * g / 3);
+        var gy = yFor(gv);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, gy + 0.5);
+        ctx.lineTo(w - pad.r, gy + 0.5);
+        ctx.stroke();
+        ctx.fillText(gv.toFixed(1), w - pad.r + 6, gy + 4);
+      }
+
+      // area
+      ctx.beginPath();
+      for (var i = 0; i < points.length; i++) {
+        var x = xFor(i);
+        var y = yFor(points[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.lineTo(xFor(points.length - 1), pad.t + gh);
+      ctx.lineTo(xFor(0), pad.t + gh);
+      ctx.closePath();
+      var grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + gh);
+      grad.addColorStop(0, 'rgba(16,185,129,0.28)');
+      grad.addColorStop(1, 'rgba(16,185,129,0.0)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // line
+      ctx.beginPath();
+      for (var j = 0; j < points.length; j++) {
+        var x2 = xFor(j);
+        var y2 = yFor(points[j]);
+        if (j === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
+      }
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // last price dot + dashed line
+      var last = points[points.length - 1];
+      var lx = xFor(points.length - 1);
+      var ly = yFor(last);
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(16,185,129,0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, ly + 0.5);
+      ctx.lineTo(lx, ly + 0.5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // glow dot
+      ctx.beginPath();
+      ctx.arc(lx, ly, 5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(16,185,129,0.18)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(lx, ly, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#10b981';
+      ctx.fill();
+
+      // price tag
+      var tag = last.toFixed(2);
+      ctx.font = 'bold 11px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif';
+      var tw = ctx.measureText(tag).width + 10;
+      var tx = w - pad.r + 2;
+      var ty = Math.max(pad.t + 10, Math.min(pad.t + gh - 2, ly));
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(tx, ty - 9, tw, 18);
+      ctx.fillStyle = '#062117';
+      ctx.textAlign = 'left';
+      ctx.fillText(tag, tx + 5, ty + 4);
+    }
+
+    function updateUI() {
+      if (priceEl) {
+        priceEl.textContent = fmtPrice(price);
+        var up = price >= lastPrice;
+        priceEl.className = 'live-sim-price ' + (up ? 'up' : 'down');
+      }
+      if (changeEl) {
+        var pct = ((price - base) / base) * 100;
+        var sign = pct >= 0 ? '+' : '';
+        changeEl.textContent = sign + pct.toFixed(2) + '%';
+        changeEl.className = 'live-sim-change ' + (pct >= 0 ? 'up' : 'down');
+      }
+      if (timeEl) timeEl.textContent = fmtTime(new Date());
+    }
+
+    function tick() {
+      lastPrice = price;
+      var drift = (base + 4 - price) * 0.02;
+      var shock = rand(-1.1, 1.15) + drift;
+      price = Math.max(base - 15, Math.min(base + 25, price + shock));
+      points.push(price);
+      if (points.length > maxPoints) points.shift();
+      draw();
+      updateUI();
+    }
+
+    seed();
+    resize();
+    updateUI();
+    window.addEventListener('resize', function () { resize(); });
+
+    if (!reduce) {
+      setInterval(tick, 1200);
+    } else {
+      draw();
+      updateUI();
+    }
+  })();

@@ -1,0 +1,28 @@
+/* PROTRADE - Mentorship page styles */
+/* Uses shared cards/pricing components from css/base.css. */
+
+/* Laptop photo background with dark overlay for readable hero text */
+.mentorship-hero{
+  position:relative;
+  background:linear-gradient(180deg,rgba(11,15,20,.84),rgba(11,15,20,.94)),url("../assets/laptop.jpg") center center/cover no-repeat,var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.mentorship-hero h1,.mentorship-hero .hero-lead{text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.mentorship-hero .hero-panel{
+  background:linear-gradient(135deg,rgba(18,25,34,.94),rgba(18,25,34,.78)),url("../assets/laptop.jpg") right center/cover no-repeat,var(--bg-elev);
+  border-color:rgba(0,197,138,.3);
+}
+
+/* Telegram picture inside the mentorship pricing card */
+.mentorship-card-img{
+  width:100%;
+  max-height:150px;
+  object-fit:contain;
+  object-position:center;
+  background:#f6f8fb;
+  border:1px solid #d7dee7;
+  border-radius:10px;
+  padding:.6rem;
+  margin-bottom:1rem;
+  display:block;
+}

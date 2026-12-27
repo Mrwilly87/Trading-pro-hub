@@ -1,0 +1,164 @@
+/* PROTRADE - Home page styles */
+.hero{padding:5.5rem 0 1.75rem;background:linear-gradient(180deg,#0e141c 0%,var(--bg) 100%);border-bottom:1px solid var(--line);overflow:hidden}
+.hero-grid{display:grid;gap:1.5rem;align-items:center}@media(min-width:960px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:2rem}}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .7rem;background:rgba(0,197,138,.08);border:1px solid rgba(0,197,138,.2);color:#8fdcc0;border-radius:6px;font-size:.72rem;font-weight:700;margin-bottom:1rem;letter-spacing:.01em}
+.eyebrow .dot{width:6px;height:6px;background:var(--primary);border-radius:50%}
+.hero h1{font-size:clamp(1.7rem,4.8vw,2.85rem);line-height:1.15;margin-bottom:.85rem;letter-spacing:-.02em}.hero h1 .highlight{color:var(--primary)}
+.hero-lead{font-size:.95rem;color:var(--text-muted);max-width:600px;margin-bottom:1.25rem}.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.1rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;color:var(--text-muted);font-size:.8rem}.hero-meta span{display:inline-flex;align-items:center;gap:.4rem}.hero-meta .check{color:var(--primary);font-weight:700}
+.hero-panel{background:linear-gradient(180deg,#151d28,#101720);border:1px solid var(--line);border-radius:14px;padding:1rem;box-shadow:var(--shadow)}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.85rem}.panel-top h2{font-size:.92rem;margin:0}
+.live-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:700;color:#7de7c4;background:rgba(0,197,138,.1);padding:.3rem .55rem;border-radius:999px}
+.live-badge .pulse{position:relative;width:7px;height:7px;background:#10b981;border-radius:50%;flex-shrink:0}
+.live-badge .pulse::before,.live-badge .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(16,185,129,.75);animation:live-radar 2s cubic-bezier(.2,.6,.3,1) infinite}
+.live-badge .pulse::after{animation-delay:1s}
+@keyframes live-radar{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.85rem}
+.mini-stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;padding:.7rem}
+.mini-stat .label{display:block;font-size:.65rem;color:var(--text-muted);margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.04em}
+.mini-stat .value{font-size:.88rem;font-weight:800;color:var(--text)}.mini-stat .value.green{color:var(--primary)}
+.ticker-bar{background:#0a1219;border-bottom:1px solid var(--line);padding:.6rem 0}
+.ticker-label{font-size:.68rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.ticker-label .status{font-weight:600;color:#7de7c4;text-transform:none;letter-spacing:0}
+.ticker-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}@media(min-width:700px){.ticker-grid{grid-template-columns:repeat(4,1fr)}}
+.ticker-card{background:var(--bg-elev);border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem;min-width:0;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.ticker-card .symbol{font-size:.7rem;color:var(--text-muted);margin-bottom:.15rem;font-weight:600}
+.ticker-card .price{font-size:1.02rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker-card .change{font-size:.7rem;margin-top:.2rem;font-weight:600}
+.price.up,.change.up{color:var(--primary)}.price.down,.change.down{color:var(--danger)}.price.flat,.change.flat{color:var(--text-muted)}
+/* 600ms live tick flash: emerald on uptick, crimson on downtick */
+.ticker-card.flash-up{border-color:#10b981;box-shadow:0 0 0 1px rgba(16,185,129,.35),0 0 18px rgba(16,185,129,.16)}
+.ticker-card.flash-down{border-color:#ef4444;box-shadow:0 0 0 1px rgba(239,68,68,.35),0 0 18px rgba(239,68,68,.16)}
+.ticker-card.flash-up .price{color:#10b981;animation:tick-flash-up .6s ease-out}
+.ticker-card.flash-down .price{color:#ef4444;animation:tick-flash-down .6s ease-out}
+@keyframes tick-flash-up{0%{background:rgba(16,185,129,.24)}100%{background:transparent}}
+@keyframes tick-flash-down{0%{background:rgba(239,68,68,.24)}100%{background:transparent}}
+/* Payment trust badges - one clean, aligned card per provider (no duplicates) */
+.trust-strip{background:#0a1219;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.1rem 0}
+.trust-strip .trust-label{font-size:.72rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.85rem;text-align:center}
+.trust-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;max-width:1000px;margin-inline:auto}
+@media(min-width:680px){.trust-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:980px){.trust-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.trust-badge.img-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;min-width:0;min-height:104px;padding:.8rem .65rem;background:#f6f8fb;border:1px solid #d7dee7;border-radius:12px;white-space:nowrap;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:transform .2s ease,border-color .2s ease}
+.trust-badge.img-badge:hover{transform:translateY(-2px);border-color:var(--primary)}
+.trust-badge.img-badge img{width:100%;max-width:124px;height:48px;object-fit:contain;object-position:center;display:block;margin-inline:auto}
+.trust-badge.img-badge span{display:block;font-size:.76rem;font-weight:700;color:#334155;line-height:1.2}
+/* --- Trust/legitimacy additions --- */
+.ticker-spread{font-size:.66rem;color:var(--text-muted);margin-top:.35rem;line-height:1.35;white-space:normal}
+.ticker-note{margin:.75rem 0 0;color:var(--text-muted);font-size:.74rem;line-height:1.55}
+.ticker-note code{color:#cfe4ff}
+.tv-widget-wrap{border-radius:10px;overflow:hidden;border:1px solid #1e2b3a;background:#0b1118}
+.track-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-bottom:1rem}
+@media(min-width:700px){.track-summary{grid-template-columns:repeat(4,1fr)}}
+.track-summary-item{background:var(--bg-elev);border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem;min-width:0}
+.track-summary-item .label{display:block;font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.2rem}
+.track-summary-item .value{font-size:.9rem;font-weight:800;color:var(--text)}
+.track-summary-item .value.green{color:var(--primary)}
+.footer-contact-bar{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;padding:.9rem 0;color:var(--text-muted);font-size:.78rem;border-top:1px solid var(--line);margin-top:1rem}
+.footer-contact-bar a{color:#cfe4ff}
+.footer-contact-bar strong{color:var(--text)}
+
+/* --- Smooth FAQ accordion (grid-template-rows 0fr -> 1fr) --- */
+.faq-list{display:flex;flex-direction:column;gap:.65rem;max-width:860px;margin-inline:auto}
+.faq-item{background:var(--bg-elev);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s ease}
+.faq-item.open{border-color:rgba(16,185,129,.45)}
+.faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.95rem 1.1rem;background:none;border:0;text-align:left;font-weight:700;font-size:.92rem;color:var(--text)}
+.faq-question:hover{color:#10b981}
+.faq-chevron{flex-shrink:0;color:var(--primary);transition:transform .25s ease}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.faq-item.open .faq-answer{grid-template-rows:1fr}
+.faq-answer-inner{overflow:hidden}
+.faq-answer-inner p{margin:0;padding:0 1.1rem 1rem;color:var(--text-muted);font-size:.85rem;line-height:1.6}
+/* --- Mobile Forex visuals (dark phone mockups + signal toast) --- */
+.hero-visual{display:grid;gap:1rem;align-items:center}
+.hero-focus{min-width:0}
+@media(min-width:1120px){.hero-visual{grid-template-columns:minmax(0,1fr) 196px;gap:.75rem}}
+.hero-focus .mini-stats{margin-top:.75rem}
+.hero-focus .ticker-note,.hero-focus p.text-muted{margin-top:.7rem}
+.phone-frame{position:relative;width:min(100%,252px);margin-inline:auto;background:#070b10;border:2px solid #2c3b4e;border-radius:26px;padding:7px;box-shadow:0 18px 44px rgba(0,0,0,.48),0 0 0 1px rgba(16,185,129,.12);flex-shrink:0}
+.phone-frame::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:60px;height:11px;border-radius:0 0 9px 9px;background:#070b10;z-index:3}
+.phone-screen{background:linear-gradient(180deg,#101923,#0a1017);border-radius:19px;padding:1.45rem .65rem .65rem;overflow:hidden}
+.phone-status{display:flex;justify-content:space-between;align-items:center;font-size:.55rem;font-weight:700;color:#8fa2b8;margin-bottom:.55rem;padding:0 .15rem;font-variant-numeric:tabular-nums}
+.phone-app-bar{display:flex;align-items:center;justify-content:space-between;gap:.35rem;margin-bottom:.45rem}
+.phone-symbol{font-size:.78rem;font-weight:800;letter-spacing:.01em}
+.phone-app-bar .live-badge{font-size:.55rem;padding:.2rem .4rem;gap:.3rem}
+.phone-app-bar .pulse{width:5px;height:5px}
+.phone-price{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.phone-price .delta{font-size:.62rem;font-weight:700;color:#10b981;margin-left:.3rem}
+.phone-chart{width:100%;height:auto;display:block;margin:.35rem 0;border-radius:8px;background:#0b121a;border:1px solid #1b2838}
+.phone-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}
+.phone-levels div{background:#111b26;border:1px solid #1e2c3c;border-radius:6px;padding:.32rem .25rem;text-align:center}
+.phone-levels span{display:block;font-size:.5rem;color:#8fa2b8;font-weight:700;letter-spacing:.05em}
+.phone-levels strong{display:block;font-size:.66rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:.1rem}
+.phone-levels strong.green{color:#10b981}
+/* Overlaid mobile signal execution notification */
+.signal-toast{position:absolute;left:-14px;right:8px;bottom:12px;z-index:4;display:flex;align-items:center;gap:.5rem;padding:.55rem .65rem;border-radius:10px;background:rgba(14,24,32,.96);border:1px solid rgba(16,185,129,.65);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 18px rgba(16,185,129,.18);animation:toast-float 3.8s ease-in-out infinite}
+.toast-icon{width:22px;height:22px;border-radius:50%;background:#10b981;color:#062117;display:grid;place-items:center;font-size:.72rem;font-weight:900;flex-shrink:0}
+.signal-toast strong{display:block;font-size:.66rem;color:var(--text);line-height:1.25}
+.signal-toast span.toast-sub{display:block;font-size:.6rem;color:#6ee7bd;font-weight:700;font-variant-numeric:tabular-nums}
+@keyframes toast-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* --- "Trade From Anywhere" 2-column mobile UX section --- */
+.anywhere-section{overflow:hidden}
+.anywhere-grid{display:grid;gap:2rem;align-items:center}
+@media(min-width:860px){.anywhere-grid{grid-template-columns:.95fr 1.05fr;gap:3rem}}
+.anywhere-visual{position:relative;display:grid;place-items:center;padding:1.5rem .5rem .75rem}
+.anywhere-visual::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.16),transparent 70%);pointer-events:none}
+.anywhere-phone{width:min(100%,262px)}
+.anywhere-phone .phone-screen{padding-bottom:1rem}
+.anywhere-card{background:#121c27;border:1px solid #223244;border-radius:12px;padding:.65rem;margin:.55rem 0}
+.anywhere-card-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.5rem}
+.anywhere-card-head strong{font-size:.8rem}
+.badge-win{white-space:nowrap}
+.anywhere-levels{display:flex;flex-direction:column;gap:.35rem}
+.anywhere-level{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:#0c141d;border:1px solid #1c2a3a;border-radius:7px;padding:.35rem .45rem;font-size:.66rem}
+.anywhere-level .lvl-label{color:#8fa2b8;font-weight:700;font-size:.58rem;letter-spacing:.04em}
+.anywhere-level .lvl-val{font-weight:800;font-variant-numeric:tabular-nums}
+.anywhere-level .copy-level-btn{padding:.12rem .32rem;font-size:.58rem}
+.anywhere-status{display:inline-flex;align-items:center;gap:.3rem;margin-top:.55rem;font-size:.62rem;font-weight:700;color:#6ee7bd}
+.phone-bottom-nav{display:flex;justify-content:space-around;align-items:center;border-top:1px solid #1b2838;margin-top:.7rem;padding-top:.55rem;color:#7c90a7;font-size:.56rem;font-weight:700}
+.phone-bottom-nav .active{color:#10b981}
+.telegram-bubble{position:absolute;top:.35rem;right:0;z-index:4;display:flex;align-items:center;gap:.45rem;max-width:190px;padding:.5rem .65rem;border-radius:10px 10px 3px 10px;background:#132333;border:1px solid rgba(77,163,255,.45);box-shadow:0 10px 24px rgba(0,0,0,.4);font-size:.62rem;line-height:1.3;animation:toast-float 4.2s ease-in-out infinite}
+.telegram-bubble strong{display:block;color:#8cc2ff;font-size:.6rem}
+.telegram-bubble span{display:block;color:var(--text)}
+@media(max-width:560px){.signal-toast{left:8px;right:8px}.telegram-bubble{position:static;margin:0 auto .5rem}}
+.anywhere-bullets{display:flex;flex-direction:column;gap:1rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.anywhere-bullet{display:flex;gap:.85rem;align-items:flex-start;padding:.95rem 1rem;background:var(--bg-elev);border:1px solid var(--line);border-radius:12px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.anywhere-bullet:hover{transform:translateY(-3px);border-color:#10b981;box-shadow:0 10px 26px rgba(16,185,129,.12)}
+.anywhere-icon{width:34px;height:34px;border-radius:9px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#10b981;display:grid;place-items:center;flex-shrink:0}
+.anywhere-bullet h3{margin:0 0 .2rem;font-size:.92rem}
+.anywhere-bullet p{margin:0;color:var(--text-muted);font-size:.82rem;line-height:1.5}
+
+/* Mentorship CTA card with image from assets/ */
+.mentorship-card{
+  background:linear-gradient(100deg,rgba(11,15,20,.94) 0%,rgba(11,15,20,.82) 55%,rgba(11,15,20,.5) 100%),url("../assets/trader.png") right center/cover no-repeat,var(--bg-elev);
+  border-color:rgba(0,197,138,.35);
+}
+.mentorship-card h2,.mentorship-card .section-kicker{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* "Ready to trade with a plan?" CTA banner with background image from assets/ */
+.cta-plan-banner{
+  text-align:center;
+  padding:2.25rem 1.25rem;
+  background:linear-gradient(180deg,rgba(11,15,20,.82),rgba(11,15,20,.92)),url("../assets/trade.png") center center/cover no-repeat,var(--bg-elev);
+  border-color:rgba(0,197,138,.35);
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+}
+.cta-plan-banner h2,.cta-plan-banner .section-kicker,.cta-plan-banner p{text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.cta-plan-banner .text-muted{color:#d5e2ef}
+
+/* XAU/USD chart poster (shown while TradingView loads or offline) */
+.tv-widget-wrap{background:#0b1118 url("../assets/xaussd.jpg") center center/cover no-repeat}
+
+/* Platform compatibility badges - Trade From Anywhere */
+.platform-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.platform-badge{display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;background:var(--bg-elev);border:1px solid var(--line);border-radius:10px;font-size:.72rem;font-weight:700;color:#d5deea}
+.platform-badge img{width:34px;height:26px;object-fit:contain;background:#f6f8fb;border-radius:5px;padding:.15rem;flex-shrink:0}
+
+/* Free Telegram channel card picture */
+.telegram-card-img{width:100%;max-width:132px;height:74px;object-fit:contain;object-position:center;background:#f6f8fb;border:1px solid #d7dee7;border-radius:10px;padding:.35rem;flex-shrink:0}
+
+/* SSL security badge in footer */
+.ssl-badge{display:inline-flex;align-items:center;gap:.45rem}
+.ssl-badge img{width:40px;height:24px;object-fit:contain;background:#f6f8fb;border:1px solid #d7dee7;border-radius:5px;padding:.1rem}

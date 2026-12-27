@@ -1,0 +1,48 @@
+/* PROTRADE - Login / Register styles */
+.auth-page{min-height:calc(100vh - 60px);display:flex;align-items:center;padding:2rem 0;background:var(--bg)}
+.auth-card{width:min(100%,440px);margin-inline:auto;background:var(--bg-elev);border:1px solid var(--line);border-radius:14px;padding:1.5rem;box-shadow:var(--shadow);min-width:0}
+.auth-card h1{font-size:1.45rem;margin-bottom:.3rem}.auth-card .auth-sub{color:var(--text-muted);margin-bottom:1.25rem;font-size:.88rem}
+.form-group{margin-bottom:.85rem}.form-group label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.4rem;color:#d7e1ec}
+.form-group input,.form-group select{width:100%;padding:.72rem .85rem;background:#0d131a;border:1px solid #2a3a4d;border-radius:8px;color:var(--text);outline:none;transition:border-color var(--transition),box-shadow var(--transition);font-size:.88rem}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,197,138,.1)}.form-group input::placeholder{color:#66788c}
+.form-group input.input-invalid,.form-group select.input-invalid{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.08)}
+.field-error{display:none;margin:.4rem 0 0;color:#ff9a9a;font-size:.74rem;line-height:1.4}
+.field-error.show{display:block}
+.field-hint{margin:.4rem 0 0;color:var(--text-muted);font-size:.74rem;line-height:1.4}
+.password-strength{margin-top:.45rem}
+.password-strength-track{height:4px;background:#1b2735;border-radius:999px;overflow:hidden}
+.password-strength-bar{height:100%;width:0%;border-radius:999px;background:#64748b;transition:width .2s ease,background-color .2s ease}
+.password-strength-text{margin:.35rem 0 0;font-size:.72rem;color:var(--text-muted)}
+.password-strength-text strong{font-weight:700}
+.password-strength.is-weak .password-strength-bar{width:33%;background:#ef4444}
+.password-strength.is-weak .password-strength-text strong{color:#ff9a9a}
+.password-strength.is-medium .password-strength-bar{width:66%;background:#f59e0b}
+.password-strength.is-medium .password-strength-text strong{color:#ffd27a}
+.password-strength.is-strong .password-strength-bar{width:100%;background:#10b981}
+.password-strength.is-strong .password-strength-text strong{color:#6ee7bd}
+.form-row{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap}.form-row a{font-size:.8rem}
+.form-message{padding:.7rem .8rem;border-radius:8px;font-size:.8rem;margin-bottom:.9rem;display:none}.form-message.show{display:block}
+.form-message.error{background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.3);color:#ffb0b0}
+.form-message.success{background:rgba(0,197,138,.1);border:1px solid rgba(0,197,138,.3);color:#9ee6ca}
+.form-message.info{background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.3);color:#b9d8ff}
+.auth-footer{margin-top:1.1rem;text-align:center;color:var(--text-muted);font-size:.82rem}.auth-footer a{font-weight:600}
+/* --- Auth UX: show/hide password, remember me, Google sign-in --- */
+.password-field{position:relative}
+.password-field input{padding-right:2.75rem!important}
+.password-toggle{position:absolute;top:50%;right:.4rem;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:#8fa2b8;border-radius:8px;transition:color .18s ease,background .18s ease}
+.password-toggle:hover{color:#10b981;background:rgba(16,185,129,.1)}
+.password-toggle:focus-visible{outline:2px solid #10b981;outline-offset:1px}
+.password-toggle .eye-off{display:none}
+.password-toggle.is-visible .eye{display:none}
+.password-toggle.is-visible .eye-off{display:block}
+.remember-me{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--text-muted);cursor:pointer;user-select:none}
+.remember-me input{width:16px;height:16px;accent-color:#10b981;cursor:pointer;flex-shrink:0}
+.auth-divider{display:flex;align-items:center;gap:.75rem;margin:1.15rem 0;color:var(--text-muted);font-size:.76rem}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn-google{display:flex;align-items:center;justify-content:center;gap:.6rem;background:#f8fafc;color:#1f2937;border:1px solid #d7dee6;font-weight:700}
+.btn-google:hover{background:#eef2f6;border-color:#c2ccd8;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none}
+.btn-google svg{flex-shrink:0}
+.fine-print{font-size:.74rem;color:var(--text-muted);margin-top:.85rem;line-height:1.55}
+.auth-page{background:linear-gradient(135deg,rgba(11,15,20,.95),rgba(11,15,20,.8)),url("../assets/trade.png") center center/cover no-repeat,var(--bg)}
+.auth-ssl{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:1rem;color:var(--text-muted);font-size:.72rem}
+.auth-ssl img{width:42px;height:26px;object-fit:contain;background:#f6f8fb;border:1px solid #d7dee7;border-radius:5px;padding:.1rem}
